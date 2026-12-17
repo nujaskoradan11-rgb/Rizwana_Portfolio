@@ -168,10 +168,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!prefersReducedMotion) {
       const heroProgress = clamp(scrollY / Math.max(heroHeight, 1), 0, 1);
 
-      if (heroPortrait && window.innerWidth > 1020) {
-        const yOffset = heroProgress * -28;
-        const scale = 1 + heroProgress * 0.035;
-        heroPortrait.style.transform = `translate3d(-52%, ${yOffset}px, 0) scale(${scale})`;
+      if (heroPortrait && window.innerWidth > 1080) {
+        const yOffset = heroProgress * -22;
+        const scale = 1 + heroProgress * 0.025;
+        heroPortrait.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
       } else if (heroPortrait) {
         heroPortrait.style.transform = "";
       }
