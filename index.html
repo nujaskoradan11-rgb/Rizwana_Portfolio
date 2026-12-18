@@ -6,12 +6,12 @@
   <title>Rizwana MA — Digital Marketer &amp; Graphic Designer</title>
   <meta
     name="description"
-    content="Portfolio of Rizwana MA — Digital Marketer and Graphic Designer specializing in SEO, Social Media Marketing, Branding, WordPress, and Creative Design."
+    content="Portfolio of Rizwana MA — Digital Marketer and Graphic Designer based in Kerala, specializing in SEO, Social Media Marketing, Meta Ads, WordPress, AI Video, and Creative Design."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -20,332 +20,216 @@
   <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Floating Sticky Nav (glides in smoothly after scrolling past Hero) -->
-  <header class="floating-header" id="floating-header">
-    <div class="container floating-header__inner">
-      <a href="#hero" class="brand brand--dark" aria-label="Rizwana MA Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 17c-2.5 0-4-1.5-4-4s1.5-4 4-4c3 0 6 8 9 8 2.5 0 4-1.5 4-4s-1.5-4-4-4c-3 0-6 8-9 8z"></path>
-          </svg>
-        </span>
-        <span>Rizwana</span>
-      </a>
+  <!-- Fixed Minimal Top Navigation (bysinan style) -->
+  <header class="site-nav" id="site-nav">
+    <div class="site-nav__inner">
+      <div class="site-nav__left">
+        <a href="#hero" class="nav-brand">RIZWANA MA</a>
+        <a href="mailto:riswana.info916@gmail.com" class="nav-email">riswana.info916@gmail.com</a>
+      </div>
 
-      <nav class="floating-nav" aria-label="Sticky Navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Work</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <a href="#contact" class="btn btn--accent btn--sm">Let&rsquo;s Talk</a>
+      <button
+        class="menu-trigger"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        <span class="menu-trigger__line menu-trigger__line--long"></span>
+        <span class="menu-trigger__line menu-trigger__line--short"></span>
+      </button>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer__head">
-      <span class="brand brand--dark">
-        <span class="brand-mark" aria-hidden="true">R</span>
-        Rizwana MA
-      </span>
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close navigation menu">&times;</button>
-    </div>
-    <nav class="mobile-drawer__links" aria-label="Mobile Navigation">
-      <a href="#about">About Me</a>
-      <a href="#skills">Skills &amp; Expertise</a>
-      <a href="#projects">Work Folio</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact Us</a>
-    </nav>
-    <div class="mobile-drawer__foot">
-      <p>Available for freelance &amp; brand growth collaborations.</p>
-      <a href="mailto:riswana.info916@gmail.com" class="btn btn--accent btn--full">riswana.info916@gmail.com</a>
+  <!-- Full-Screen Editorial Menu Overlay -->
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="menu-overlay__inner">
+      <div class="menu-overlay__top">
+        <span class="nav-brand nav-brand--light">RIZWANA MA</span>
+        <button class="menu-close" id="drawer-close" type="button" aria-label="Close navigation menu">
+          <span>CLOSE</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="menu-overlay__links" aria-label="Primary Navigation">
+        <a href="#about" class="overlay-link"><span>01</span><strong>about</strong></a>
+        <a href="#portfolio" class="overlay-link"><span>02</span><strong>portfolio</strong></a>
+        <a href="#services" class="overlay-link"><span>03</span><strong>services</strong></a>
+        <a href="#faq" class="overlay-link"><span>04</span><strong>faq</strong></a>
+        <a href="#contact" class="overlay-link"><span>05</span><strong>contact</strong></a>
+      </nav>
+
+      <div class="menu-overlay__foot">
+        <div class="overlay-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for freelance &amp; full-time opportunities</span>
+        </div>
+        <div class="overlay-socials">
+          <a href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="mailto:riswana.info916@gmail.com">EMAIL</a>
+          <a href="tel:+917907661695">+91 7907661695</a>
+        </div>
+      </div>
     </div>
   </div>
 
   <main>
-    <!-- 1. HERO SECTION (Editorial Split Reference Layout) -->
-    <section class="hero-stage" id="hero">
-      <div class="hero-shell">
-        <!-- Warm Burnt-Orange / Amber Left Canvas -->
-        <div class="hero-canvas-bg" aria-hidden="true">
-          <div class="hero-arc hero-arc--one"></div>
-          <div class="hero-arc hero-arc--two"></div>
-        </div>
+    <!-- HERO SECTION (Full-Viewport Editorial Canvas + Giant Ticker) -->
+    <header class="hero" id="hero">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img
+          src="assets/rizwana.jpg"
+          alt=""
+          class="hero__bg-img"
+        />
+        <div class="hero__bg-wash"></div>
+      </div>
 
-        <!-- Left Hero Editorial Column -->
-        <div class="hero-left-col">
-          <a href="#hero" class="hero-brand" aria-label="Rizwana MA">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17c-2.5 0-4-1.5-4-4s1.5-4 4-4c3 0 6 8 9 8 2.5 0 4-1.5 4-4s-1.5-4-4-4c-3 0-6 8-9 8z"></path>
-            </svg>
-            <span>Rizwana</span>
-          </a>
-
-          <div class="hero-headline-wrap" data-hero-depth="-0.12">
-            <h1 class="hero-display">CREATE</h1>
-            <p class="hero-tagline">
-              Designs that inspire.<br />
-              Strategies that grow.
-            </p>
-            <a href="#projects" class="btn-glow-pill">
-              <span>VIEW WORK</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7"></path>
-                <path d="M7 7h10v10"></path>
-              </svg>
-            </a>
+      <div class="hero__content">
+        <!-- Mid-Hero Metadata Row -->
+        <div class="hero__meta-row">
+          <div class="hero__roles">
+            <span class="role-label">DIGITAL MARKETER</span>
+            <span class="role-label">GRAPHIC DESIGNER</span>
+            <span class="role-label">BRAND STRATEGIST</span>
           </div>
 
-          <div class="hero-trust">
-            <div class="trust-badges" aria-hidden="true">
-              <span class="trust-badge">B</span>
-              <span class="trust-badge">M</span>
-              <span class="trust-badge">900</span>
-              <span class="trust-badge trust-badge--plus">+5</span>
-            </div>
-            <p>Trusted by growing brands across Kerala &amp; digital platforms.</p>
+          <div class="hero__clock-wrap">
+            <span class="hero__location">WAYANAD, IN</span>
+            <span class="hero__clock" id="live-clock" aria-label="Local time in India">--:--</span>
           </div>
         </div>
 
-        <!-- Center Portrait Column (Dedicated Non-Overlapping Slot) -->
-        <div class="hero-portrait-col" data-hero-portrait>
-          <div class="hero-portrait-frame">
-            <img
-              src="assets/rizwana.jpg"
-              alt="Rizwana MA — Digital Marketer and Graphic Designer working on laptop"
-              class="hero-portrait-img"
-            />
-            <div class="hero-portrait-vignette" aria-hidden="true"></div>
-            <div class="hero-portrait-tag">
-              <span>RIZWANA MA</span>
-              <small>Digital Marketer &amp; Designer</small>
-            </div>
-          </div>
-        </div>
-
-        <!-- Crisp White Right Panel -->
-        <div class="hero-white-panel">
-          <header class="hero-panel-nav">
-            <nav class="hero-nav-links" aria-label="Primary Navigation">
-              <a href="#about">ABOUT</a>
-              <a href="#skills">SKILLS</a>
-              <a href="#projects">WORK</a>
-              <a href="#services">SERVICES</a>
-              <a href="#contact">CONTACT</a>
-            </nav>
-            <button
-              class="hero-menu-btn"
-              id="menu-toggle"
-              type="button"
-              aria-label="Open navigation menu"
-              aria-expanded="false"
-            >
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
-          </header>
-
-          <div class="hero-panel-status" data-hero-depth="0.1">
-            <p class="availability-eyebrow">
-              AVAILABLE FOR <span class="availability-dot" aria-hidden="true"></span>
-            </p>
-            <h2 class="availability-title">
-              Freelance<br />Projects
-            </h2>
-            <p class="availability-role">
-              Digital Marketer &amp; Graphic Designer
-            </p>
-            <div class="hero-panel-metrics">
-              <div>
-                <strong data-count="1.1" data-suffix="M+">1.1M+</strong>
-                <span>Peak Reel Reach</span>
-              </div>
-              <div>
-                <strong data-count="141" data-prefix="+" data-suffix="%">+141%</strong>
-                <span>Boutique Growth</span>
+        <!-- Bottom Slogan + Hairline + Social Links -->
+        <div class="hero__bottom">
+          <div class="hero__slogan-bar">
+            <div class="hairline hairline--subtle" aria-hidden="true"></div>
+            <div class="hero__slogan-row">
+              <p class="hero__slogan">
+                Designs that inspire. Strategies that grow.
+              </p>
+              <div class="hero__socials">
+                <a href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">LI</a>
+                <a href="mailto:riswana.info916@gmail.com" class="social-pill" aria-label="Email">EM</a>
+                <a href="tel:+917907661695" class="social-pill" aria-label="Phone">PH</a>
               </div>
             </div>
           </div>
 
-          <!-- Bottom-right Quote / Identity Card -->
-          <div class="hero-quote-card" data-hero-depth="0.06">
-            <span class="quote-glyph" aria-hidden="true">&ldquo;</span>
-            <p class="quote-text">
-              Where creativity meets strategy in digital marketing — SEO, social growth &amp; visual storytelling.
-            </p>
-            <div class="quote-author">
-              <div>
-                <strong>RIZWANA MA</strong>
-                <span>WAYANAD, KERALA &middot; LINKEDIN</span>
-              </div>
+          <!-- Giant Hero Ticker -->
+          <div class="hero__ticker" aria-label="Rizwana MA">
+            <div class="hero__ticker-track">
+              <h1 class="hero__display">RIZWANA MA &mdash;</h1>
+              <span class="hero__display" aria-hidden="true">RIZWANA MA &mdash;</span>
+              <span class="hero__display" aria-hidden="true">RIZWANA MA &mdash;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 /introduction — ABOUT SECTION (White #fff) -->
+    <section class="section section--white" id="about">
+      <div class="section-shell">
+        <div class="index-bar reveal">
+          <span class="index-num">01</span>
+          <span class="index-line" aria-hidden="true"></span>
+          <span class="index-slug">/introduction</span>
+        </div>
+
+        <div class="section-heading reveal">
+          <span class="dual-dots" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </span>
+          <h2 class="heading-xl">about</h2>
+        </div>
+
+        <div class="about-layout">
+          <p class="about-statement reveal">
+            Hi, I&rsquo;m Rizwana. Great marketing rarely announces itself &mdash; it simply feels natural, quietly turning attention into trust and measurable brand growth.
+          </p>
+
+          <div class="about-split">
+            <div class="about-photo-wrap reveal">
               <img
                 src="assets/rizwana.jpg"
-                alt="Rizwana MA thumbnail portrait"
-                class="quote-avatar"
-                loading="eager"
+                alt="Rizwana MA — Digital Marketer and Graphic Designer"
+                class="about-photo"
               />
+              <div class="about-photo-caption">
+                <span>RIZWANA MA</span>
+                <span>1.1M+ PEAK REEL REACH &middot; +141% CLIENT GROWTH</span>
+              </div>
+            </div>
+
+            <div class="about-details reveal">
+              <p class="about-bio">
+                Based in Wayanad, Kerala, I specialize in SEO, social media marketing, Meta Ads, WordPress websites, AI video creation, and visual design &mdash; helping modern brands stand out with clarity and consistency.
+              </p>
+
+              <div class="about-facts">
+                <div class="fact-group">
+                  <span class="fact-label">EXPERIENCE</span>
+                  <ul class="fact-list">
+                    <li><strong>900 Kandi Ecopark</strong> &mdash; Digital Marketing Executive (Kalpetta)</li>
+                    <li><strong>Melissa Boutique</strong> &mdash; Social Media Manager</li>
+                    <li><strong>Beebyt Learning Hub</strong> &mdash; Digital Marketing &amp; Graphic Design</li>
+                  </ul>
+                </div>
+
+                <div class="fact-group">
+                  <span class="fact-label">EDUCATION</span>
+                  <ul class="fact-list">
+                    <li><strong>BA English Graduate</strong> &mdash; Indira Gandhi National University</li>
+                    <li><strong>Digital Marketing Program</strong> &mdash; Beebyt Learning Hub</li>
+                    <li><strong>Graphic Designing Course</strong> &mdash; Beebyt Learning Hub</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="about-links-row">
+                <a href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA" target="_blank" rel="noopener noreferrer" class="text-link">LINKEDIN</a>
+                <a href="mailto:riswana.info916@gmail.com" class="text-link">EMAIL</a>
+                <a href="tel:+917907661695" class="text-link">PHONE</a>
+              </div>
+
+              <!-- Signature Corner-Bracket Button -->
+              <a href="#contact" class="bracket-btn bracket-btn--dark">
+                <span class="bracket-corner bracket-corner--left" aria-hidden="true">
+                  <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
+                </span>
+                <span class="bracket-btn__text">
+                  <span>let&rsquo;s talk</span>
+                  <span aria-hidden="true">let&rsquo;s talk</span>
+                </span>
+                <span class="bracket-corner bracket-corner--right" aria-hidden="true">
+                  <svg viewBox="0 0 7 64" fill="none"><path d="M0 0H7V7M0 64H7V57" stroke="currentColor" stroke-width="1.2"/></svg>
+                </span>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. ABOUT ME SECTION (Crisp White Editorial Canvas) -->
-    <section class="section section--light" id="about">
-      <div class="container">
-        <div class="section-head clip-reveal">
-          <span class="section-tag">Introduction</span>
-          <h2 class="section-title">About Me</h2>
+    <!-- 02 /portfolio — PORTFOLIO SECTION (White #fff) -->
+    <section class="section section--white" id="portfolio">
+      <div class="section-shell">
+        <div class="index-bar reveal">
+          <span class="index-num">02</span>
+          <span class="index-line" aria-hidden="true"></span>
+          <span class="index-slug">/portfolio</span>
         </div>
 
-        <div class="about-grid">
-          <article class="card card--light about-story reveal">
-            <h3>Where creativity meets strategy in digital marketing.</h3>
-            <p>
-              Hi, I&rsquo;m <strong>Rizwana MA</strong> — a passionate digital marketer and graphic designer who specializes in helping brands achieve measurable growth through creativity and strategic thinking. I specialize in SEO, social media marketing, and creative design across Meta platforms, WordPress, and AI-powered visual storytelling.
-            </p>
-
-            <div class="experience-strip">
-              <span class="strip-label">Brands &amp; Experience</span>
-              <div class="brand-chips">
-                <span class="brand-chip">Beebyt Learning Hub</span>
-                <span class="brand-chip">Melissa Boutique</span>
-                <span class="brand-chip">900 Kandi Ecopark</span>
-              </div>
-            </div>
-          </article>
-
-          <aside class="card card--soft education-card reveal">
-            <h3>Educational Background</h3>
-            <ul class="edu-list">
-              <li class="edu-item">
-                <span class="edu-marker" aria-hidden="true"></span>
-                <div>
-                  <h4>BA English Graduate</h4>
-                  <p>Indira Gandhi National University</p>
-                </div>
-              </li>
-              <li class="edu-item">
-                <span class="edu-marker" aria-hidden="true"></span>
-                <div>
-                  <h4>Digital Marketing Program</h4>
-                  <p>Beebyt Learning Hub</p>
-                </div>
-              </li>
-              <li class="edu-item">
-                <span class="edu-marker" aria-hidden="true"></span>
-                <div>
-                  <h4>Graphic Designing Course</h4>
-                  <p>Beebyt Learning Hub</p>
-                </div>
-              </li>
-            </ul>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SKILLS & EXPERTISE SECTION (Warm Alabaster Canvas) -->
-    <section class="section section--alabaster" id="skills">
-      <div class="container">
-        <div class="section-head clip-reveal">
-          <span class="section-tag">Capabilities</span>
-          <h2 class="section-title">Skills &amp; Expertise</h2>
-          <p class="section-desc">
-            The core platforms, marketing frameworks, and design tools I use to grow audiences and convert attention into enquiries.
-          </p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="card card--light skill-card reveal">
-            <div class="skill-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-              </svg>
-            </div>
-            <h3>Social Media &amp; Paid Ads</h3>
-            <p>Content calendars, consistent posting, audience engagement, and Meta Ads campaign execution.</p>
-            <div class="pill-list">
-              <span>Meta Business Suite</span>
-              <span>Meta Ads</span>
-              <span>Buffer</span>
-              <span>Instagram Growth</span>
-            </div>
-          </article>
-
-          <article class="card card--light skill-card reveal">
-            <div class="skill-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.3-4.3"></path>
-              </svg>
-            </div>
-            <h3>SEO &amp; Search Visibility</h3>
-            <p>On-page and local SEO optimization designed to help nearby customers discover your brand first.</p>
-            <div class="pill-list">
-              <span>On-Page SEO</span>
-              <span>Local SEO</span>
-              <span>Lead Generation</span>
-              <span>Analytics Insights</span>
-            </div>
-          </article>
-
-          <article class="card card--light skill-card reveal">
-            <div class="skill-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m12 19 7-7 3 3-7 7-3-3z"></path>
-                <path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                <path d="m2 2 7.586 7.586"></path>
-                <circle cx="11" cy="11" r="2"></circle>
-              </svg>
-            </div>
-            <h3>Graphic &amp; Brand Design</h3>
-            <p>Scroll-stopping social creatives, promotional posters, typography layouts, and cohesive visuals.</p>
-            <div class="pill-list">
-              <span>Adobe Photoshop</span>
-              <span>Canva</span>
-              <span>Brand Identity</span>
-              <span>Ad Creatives</span>
-            </div>
-          </article>
-
-          <article class="card card--light skill-card reveal">
-            <div class="skill-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8"></path>
-                <path d="M12 17v4"></path>
-              </svg>
-            </div>
-            <h3>WordPress &amp; AI Video</h3>
-            <p>Conversion-focused WordPress websites paired with trending AI storytelling reels for viral reach.</p>
-            <div class="pill-list">
-              <span>WordPress</span>
-              <span>AI Video Creation</span>
-              <span>Reels Scripting</span>
-              <span>Visual Storytelling</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PROJECTS / WORK FOLIO SECTION (Deep Espresso Contrast Canvas) -->
-    <section class="section section--dark" id="projects">
-      <div class="container">
-        <div class="section-head section-head--row clip-reveal">
-          <div>
-            <span class="section-tag">Work Folio</span>
-            <h2 class="section-title">Selected Projects</h2>
-            <p class="section-desc">
-              Measurable brand growth, social campaigns, and creative design highlights from my portfolio.
-            </p>
+        <div class="section-heading-row reveal">
+          <div class="section-heading">
+            <span class="dual-dots" aria-hidden="true">
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </span>
+            <h2 class="heading-xl">portfolio</h2>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
@@ -356,265 +240,515 @@
           </div>
         </div>
 
-        <div class="projects-grid">
-          <!-- Project 1: 900 Kandi Ecopark -->
-          <article class="card card--dark project-card reveal" data-category="marketing">
-            <div class="project-top">
-              <span class="project-badge">Digital Marketer</span>
-              <span class="project-stat">1.1M+ Views</span>
-            </div>
-            <h3>900 Kandi Ecopark</h3>
-            <p>
-              Worked as Digital Marketing Executive at 900 Kandi Ecopark&rsquo;s Head Office in Kalpetta. Delivered major page growth, higher enquiries, and qualified leads through strategic digital marketing and ad campaigns.
-            </p>
-            <div class="project-highlights">
-              <span>1.1M Reel Insights</span>
-              <span>51.2K Monsoon Offer</span>
-              <span>Lead Generation</span>
-            </div>
-            <button class="project-link" data-project="ecopark" type="button">
-              View Case Study &rarr;
-            </button>
-          </article>
+        <div class="portfolio-canvas">
+          <!-- Asymmetric Editorial Project Grid -->
+          <div class="works-grid">
+            <!-- Project 1: 900 Kandi Ecopark (Large Featured) -->
+            <article class="work-card work-card--large reveal" data-category="marketing">
+              <button class="work-card__trigger" data-project="ecopark" type="button">
+                <div class="work-card__frame work-visual work-visual--ecopark">
+                  <div class="work-visual__top">
+                    <span>CASE 01</span>
+                    <span>KALPETTA &middot; META &amp; REELS</span>
+                  </div>
+                  <div class="work-visual__center">
+                    <strong>1.1M+</strong>
+                    <small>Peak Organic Reel Reach</small>
+                  </div>
+                  <div class="work-visual__bottom">
+                    <span>51.2K Monsoon Offer</span>
+                    <span>Inbound Lead Growth &nearr;</span>
+                  </div>
+                </div>
+                <div class="work-card__meta">
+                  <h3 class="work-card__title">900 Kandi Ecopark</h3>
+                  <span class="work-card__sub">Digital Marketer &middot; Social Campaigns</span>
+                </div>
+              </button>
+            </article>
 
-          <!-- Project 2: Melissa Boutique -->
-          <article class="card card--dark project-card reveal" data-category="marketing">
-            <div class="project-top">
-              <span class="project-badge">Social Media Manager</span>
-              <span class="project-stat">668 &rarr; 1,610 Followers</span>
-            </div>
-            <h3>Melissa Boutique</h3>
-            <p>
-              Managed the Instagram presence for Melissa Boutique (Wayanad, Kerala), achieving +141% follower growth through strategic content planning and creative digital marketing.
-            </p>
-            <div class="growth-compare" aria-label="Melissa Boutique Instagram Growth">
-              <div class="growth-stage">
-                <small>Early Stage</small>
-                <strong>668</strong>
-                <span>followers &middot; 177 posts</span>
-              </div>
-              <div class="growth-arrow" aria-hidden="true">&rarr;</div>
-              <div class="growth-stage growth-stage--current">
-                <small>Current Stage</small>
-                <strong>1,610</strong>
-                <span>followers &middot; 184 posts</span>
-              </div>
-            </div>
-            <button class="project-link" data-project="melissa" type="button">
-              View Case Study &rarr;
-            </button>
-          </article>
+            <!-- Project 2: Melissa Boutique (Medium) -->
+            <article class="work-card work-card--medium reveal" data-category="marketing">
+              <button class="work-card__trigger" data-project="melissa" type="button">
+                <div class="work-card__frame work-visual work-visual--melissa">
+                  <div class="work-visual__top">
+                    <span>CASE 02</span>
+                    <span>WAYANAD &middot; INSTAGRAM</span>
+                  </div>
+                  <div class="work-visual__compare">
+                    <div>
+                      <small>START</small>
+                      <strong>668</strong>
+                    </div>
+                    <span class="compare-arrow">&rarr;</span>
+                    <div>
+                      <small>GROWTH</small>
+                      <strong>1,610</strong>
+                    </div>
+                  </div>
+                  <div class="work-visual__bottom">
+                    <span>+141% Follower Surge</span>
+                    <span>DM Storefront Funnel &nearr;</span>
+                  </div>
+                </div>
+                <div class="work-card__meta">
+                  <h3 class="work-card__title">Melissa Boutique</h3>
+                  <span class="work-card__sub">Social Media Manager &middot; Growth</span>
+                </div>
+              </button>
+            </article>
 
-          <!-- Project 3: Beebyt Learning Hub (SMM) -->
-          <article class="card card--dark project-card reveal" data-category="marketing">
-            <div class="project-top">
-              <span class="project-badge">Digital Marketing Intern</span>
-              <span class="project-stat">Meta Business Suite</span>
-            </div>
-            <h3>Beebyt Learning Hub &mdash; Social Media</h3>
-            <p>
-              Managed social accounts using Meta Business Suite and Buffer through content planning, consistent publishing, and analytics tracking. Assisted with Meta Ads campaigns and video reels.
-            </p>
-            <div class="project-highlights">
-              <span>Meta Ads Support</span>
-              <span>Buffer Scheduling</span>
-              <span>Reels &amp; Video Hooks</span>
-            </div>
-            <button class="project-link" data-project="beebyt-smm" type="button">
-              View Case Study &rarr;
-            </button>
-          </article>
+            <!-- Project 3: Beebyt Learning Hub (SMM - Wide) -->
+            <article class="work-card work-card--wide reveal" data-category="marketing">
+              <button class="work-card__trigger" data-project="beebyt-smm" type="button">
+                <div class="work-card__frame work-visual work-visual--beebyt-smm">
+                  <div class="work-visual__top">
+                    <span>CASE 03</span>
+                    <span>META BUSINESS SUITE &middot; BUFFER</span>
+                  </div>
+                  <div class="work-visual__center">
+                    <strong>SMM &amp; Ads</strong>
+                    <small>Content Calendars, Analytics &amp; Reels Strategy</small>
+                  </div>
+                  <div class="work-visual__bottom">
+                    <span>Paid Ad Support</span>
+                    <span>Consistent Publishing &nearr;</span>
+                  </div>
+                </div>
+                <div class="work-card__meta">
+                  <h3 class="work-card__title">Beebyt Learning Hub &mdash; Social Media</h3>
+                  <span class="work-card__sub">Digital Marketing Intern &middot; Meta Ads</span>
+                </div>
+              </button>
+            </article>
 
-          <!-- Project 4: Beebyt Learning Hub (Graphic Design) -->
-          <article class="card card--dark project-card reveal" data-category="design">
-            <div class="project-top">
-              <span class="project-badge">Graphic Designer</span>
-              <span class="project-stat">Photoshop &amp; Canva</span>
-            </div>
-            <h3>Beebyt Learning Hub &mdash; Creative Folio</h3>
-            <p>
-              Crafted brand-aligned digital and social media marketing creatives to boost cross-platform engagement, including product promos, typography posters, and lifestyle campaigns.
-            </p>
-            <div class="project-highlights">
-              <span>Product Manipulation</span>
-              <span>Typography Posters</span>
-              <span>Social Creatives</span>
-            </div>
-            <button class="project-link" data-project="beebyt-design" type="button">
-              View Case Study &rarr;
-            </button>
-          </article>
+            <!-- Project 4: Beebyt Learning Hub (Graphic Design - Medium) -->
+            <article class="work-card work-card--medium reveal" data-category="design">
+              <button class="work-card__trigger" data-project="beebyt-design" type="button">
+                <div class="work-card__frame work-visual work-visual--design">
+                  <div class="work-visual__top">
+                    <span>CASE 04</span>
+                    <span>PHOTOSHOP &middot; CANVA</span>
+                  </div>
+                  <div class="work-visual__center">
+                    <strong>Visual Craft</strong>
+                    <small>Product Manipulation &amp; Typography Posters</small>
+                  </div>
+                  <div class="work-visual__bottom">
+                    <span>Brand Creatives</span>
+                    <span>Campaign Posters &nearr;</span>
+                  </div>
+                </div>
+                <div class="work-card__meta">
+                  <h3 class="work-card__title">Beebyt Learning Hub &mdash; Creative Folio</h3>
+                  <span class="work-card__sub">Graphic Designer &middot; Visual Identity</span>
+                </div>
+              </button>
+            </article>
 
-          <!-- Project 5: AI Video Creation -->
-          <article class="card card--dark project-card project-card--wide reveal" data-category="ai">
-            <div class="project-top">
-              <span class="project-badge">AI Content</span>
-              <span class="project-stat">Trending Reels</span>
-            </div>
-            <h3>AI Video Creation</h3>
-            <p>
-              Produced trending AI-generated character storytelling videos designed to capture viewer attention quickly, accelerate follower growth, and maximize social media engagement.
-            </p>
-            <div class="project-highlights">
-              <span>Character Storytelling</span>
-              <span>High Retention Hooks</span>
-              <span>Follower Growth</span>
-            </div>
-            <button class="project-link" data-project="ai-video" type="button">
-              View Case Study &rarr;
-            </button>
-          </article>
+            <!-- Project 5: AI Video Creation (Large) -->
+            <article class="work-card work-card--large reveal" data-category="ai">
+              <button class="work-card__trigger" data-project="ai-video" type="button">
+                <div class="work-card__frame work-visual work-visual--ai">
+                  <div class="work-visual__top">
+                    <span>CASE 05</span>
+                    <span>SHORT-FORM &middot; AI STORYTELLING</span>
+                  </div>
+                  <div class="work-visual__center">
+                    <strong>AI Reels</strong>
+                    <small>Character Storytelling &amp; High-Retention Hooks</small>
+                  </div>
+                  <div class="work-visual__bottom">
+                    <span>Trending Formats</span>
+                    <span>Watch-Time &amp; Reach &nearr;</span>
+                  </div>
+                </div>
+                <div class="work-card__meta">
+                  <h3 class="work-card__title">AI Video Creation</h3>
+                  <span class="work-card__sub">AI Content &amp; Reels Strategy</span>
+                </div>
+              </button>
+            </article>
+          </div>
+
+          <div class="portfolio-cta reveal">
+            <a href="#services" class="bracket-btn bracket-btn--dark">
+              <span class="bracket-corner bracket-corner--left" aria-hidden="true">
+                <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
+              </span>
+              <span class="bracket-btn__text">
+                <span>explore services</span>
+                <span aria-hidden="true">explore services</span>
+              </span>
+              <span class="bracket-corner bracket-corner--right" aria-hidden="true">
+                <svg viewBox="0 0 7 64" fill="none"><path d="M0 0H7V7M0 64H7V57" stroke="currentColor" stroke-width="1.2"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. SERVICES SECTION (Crisp White Editorial Canvas) -->
-    <section class="section section--light" id="services">
-      <div class="container">
-        <div class="section-head clip-reveal">
-          <span class="section-tag">Digital Solutions</span>
-          <h2 class="section-title">Services I Offer</h2>
-          <p class="section-desc">
-            End-to-end digital marketing, website, and creative design solutions tailored for modern brands.
-          </p>
+    <!-- 03 /capabilities — SERVICES & SKILLS SECTION (Soft Gray #f2f2f2) -->
+    <section class="section section--gray" id="services">
+      <div class="section-shell">
+        <div class="index-bar reveal">
+          <span class="index-num">03</span>
+          <span class="index-line" aria-hidden="true"></span>
+          <span class="index-slug">/capabilities</span>
         </div>
 
-        <div class="services-list">
-          <article class="service-row reveal">
-            <span class="service-num">01</span>
-            <div class="service-body">
-              <h3>Social Media Marketing &amp; Management</h3>
-              <p>Complete account management, content calendars, engaging reels, Meta Ads support, and analytics-driven audience growth.</p>
-            </div>
-          </article>
+        <div class="section-heading reveal">
+          <span class="dual-dots" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </span>
+          <h2 class="heading-xl">services</h2>
+        </div>
 
-          <article class="service-row reveal">
-            <span class="service-num">02</span>
-            <div class="service-body">
-              <h3>SEO &amp; Local SEO Optimization</h3>
-              <p>Search optimization strategies that improve local discovery, drive organic traffic, and bring high-intent customer enquiries.</p>
-            </div>
-          </article>
+        <div class="services-canvas">
+          <div class="service-list">
+            <!-- Service 01 -->
+            <article class="service-item reveal">
+              <div class="service-item__grid">
+                <div class="service-item__head">
+                  <span class="service-index">01</span>
+                  <h3>Social Media Marketing &amp; Management</h3>
+                  <p>
+                    Complete account management, content calendars, engaging reels, Meta Ads campaign support, and analytics-driven audience growth.
+                  </p>
+                </div>
+                <div class="service-item__tags">
+                  <span class="mini-card">
+                    <strong>Meta Business Suite</strong>
+                    <small>Scheduling &amp; Insights</small>
+                  </span>
+                  <span class="mini-card">
+                    <strong>Meta Ads &amp; Buffer</strong>
+                    <small>Paid &amp; Organic Reach</small>
+                  </span>
+                </div>
+              </div>
+              <div class="service-divider" aria-hidden="true"></div>
+            </article>
 
-          <article class="service-row reveal">
-            <span class="service-num">03</span>
-            <div class="service-body">
-              <h3>Branding &amp; Visual Content Creation</h3>
-              <p>Cohesive brand visuals, social media feeds, and campaign storytelling that build trust and recognition across platforms.</p>
-            </div>
-          </article>
+            <!-- Service 02 -->
+            <article class="service-item reveal">
+              <div class="service-item__grid">
+                <div class="service-item__head">
+                  <span class="service-index">02</span>
+                  <h3>SEO &amp; Local SEO Optimization</h3>
+                  <p>
+                    On-page and local search optimization strategies that elevate local discovery, grow organic traffic, and bring high-intent customer enquiries.
+                  </p>
+                </div>
+                <div class="service-item__tags">
+                  <span class="mini-card">
+                    <strong>On-Page &amp; Local SEO</strong>
+                    <small>Search Visibility</small>
+                  </span>
+                  <span class="mini-card">
+                    <strong>Lead Generation</strong>
+                    <small>Conversion Tracking</small>
+                  </span>
+                </div>
+              </div>
+              <div class="service-divider" aria-hidden="true"></div>
+            </article>
 
-          <article class="service-row reveal">
-            <span class="service-num">04</span>
-            <div class="service-body">
-              <h3>Website Design &amp; Development (WordPress)</h3>
-              <p>Clean, responsive, and conversion-ready WordPress websites built to showcase your brand and capture leads effortlessly.</p>
-            </div>
-          </article>
+            <!-- Service 03 -->
+            <article class="service-item reveal">
+              <div class="service-item__grid">
+                <div class="service-item__head">
+                  <span class="service-index">03</span>
+                  <h3>Graphic &amp; Brand Visual Design</h3>
+                  <p>
+                    Scroll-stopping social media creatives, product manipulations, typography posters, offer flyers, and cohesive brand identity assets.
+                  </p>
+                </div>
+                <div class="service-item__tags">
+                  <span class="mini-card">
+                    <strong>Adobe Photoshop</strong>
+                    <small>Manipulation &amp; Posters</small>
+                  </span>
+                  <span class="mini-card">
+                    <strong>Canva &amp; Branding</strong>
+                    <small>Social Ad Creatives</small>
+                  </span>
+                </div>
+              </div>
+              <div class="service-divider" aria-hidden="true"></div>
+            </article>
 
-          <article class="service-row reveal">
-            <span class="service-num">05</span>
-            <div class="service-body">
-              <h3>Creative Design (Canva, Adobe Photoshop)</h3>
-              <p>Custom posters, ad creatives, product manipulations, offer flyers, and promotional graphics tailored to your campaign goals.</p>
-            </div>
-          </article>
+            <!-- Service 04 -->
+            <article class="service-item reveal">
+              <div class="service-item__grid">
+                <div class="service-item__head">
+                  <span class="service-index">04</span>
+                  <h3>WordPress Websites &amp; AI Video</h3>
+                  <p>
+                    Conversion-ready responsive WordPress websites paired with trending AI storytelling reels engineered for high retention and viral reach.
+                  </p>
+                </div>
+                <div class="service-item__tags">
+                  <span class="mini-card">
+                    <strong>WordPress Dev</strong>
+                    <small>Responsive &amp; SEO Ready</small>
+                  </span>
+                  <span class="mini-card">
+                    <strong>AI Video Creation</strong>
+                    <small>Reels &amp; Hooks</small>
+                  </span>
+                </div>
+              </div>
+              <div class="service-divider" aria-hidden="true"></div>
+            </article>
+          </div>
+
+          <div class="services-cta reveal">
+            <a href="#contact" class="bracket-btn bracket-btn--dark">
+              <span class="bracket-corner bracket-corner--left" aria-hidden="true">
+                <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
+              </span>
+              <span class="bracket-btn__text">
+                <span>contact me</span>
+                <span aria-hidden="true">contact me</span>
+              </span>
+              <span class="bracket-corner bracket-corner--right" aria-hidden="true">
+                <svg viewBox="0 0 7 64" fill="none"><path d="M0 0H7V7M0 64H7V57" stroke="currentColor" stroke-width="1.2"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. CONTACT US SECTION (Hero-Matching Warm Burnt-Orange + White Split) -->
-    <section class="section contact-band" id="contact">
-      <div class="container">
-        <div class="contact-split">
-          <div class="contact-left reveal">
-            <span class="section-tag section-tag--light">Get In Touch</span>
-            <h2 class="contact-display">LET&rsquo;S WORK<br />TOGETHER</h2>
-            <p class="contact-lead">
-              Have a brand to grow, a campaign to launch, or creative work in mind? Reach out directly or send an enquiry.
-            </p>
+    <!-- 04 /faq — FAQ SECTION (Soft Gray #f2f2f2) -->
+    <section class="section section--gray section--faq" id="faq">
+      <div class="section-shell faq-shell">
+        <div class="index-bar reveal">
+          <span class="index-num">04</span>
+          <span class="index-line" aria-hidden="true"></span>
+          <span class="index-slug">/faq</span>
+        </div>
 
-            <div class="contact-cards">
-              <div class="contact-pill">
-                <div>
-                  <span>Phone</span>
-                  <a href="tel:+917907661695">7907661695</a>
-                </div>
-                <button class="copy-btn" type="button" data-copy="7907661695">Copy</button>
+        <span class="faq-ghost" aria-hidden="true">faq</span>
+
+        <div class="faq-header reveal">
+          <h2 class="faq-lead">A few quick answers before we work together.</h2>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-accordion reveal">
+            <div class="faq-item is-open">
+              <button class="faq-question" type="button" aria-expanded="true">
+                <span>Are you available for full-time roles or freelance projects?</span>
+                <span class="faq-dot" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Yes &mdash; I am open to both full-time digital marketing &amp; design roles as well as freelance brand growth, social media management, and creative design projects.
+                </p>
               </div>
+            </div>
 
-              <div class="contact-pill">
-                <div>
-                  <span>Email</span>
-                  <a href="mailto:riswana.info916@gmail.com">riswana.info916@gmail.com</a>
-                </div>
-                <button class="copy-btn" type="button" data-copy="riswana.info916@gmail.com">Copy</button>
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>How do you start when a brand has low reach or no content plan?</span>
+                <span class="faq-dot" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  I begin with a quick audit of your existing profile, audience, and competitors, then build a structured monthly content calendar combining reels, local SEO, and high-converting visual posts.
+                </p>
               </div>
+            </div>
 
-              <div class="contact-pill">
-                <div>
-                  <span>LinkedIn Profile</span>
-                  <a
-                    href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    RIZWANA MA &nearr;
-                  </a>
-                </div>
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>Do you handle both the strategy and the graphic design?</span>
+                <span class="faq-dot" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Yes. From Meta Ads planning, caption hooks, and Buffer scheduling to custom posters in Adobe Photoshop, Canva creatives, and AI storytelling reels, I handle the full pipeline.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>Can you also build or refresh a brand&rsquo;s WordPress website?</span>
+                <span class="faq-dot" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Absolutely. I design and build responsive WordPress websites optimized for on-page SEO and fast mobile enquiries so your social traffic converts smoothly.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>What results have your past campaigns delivered?</span>
+                <span class="faq-dot" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Highlights include 1.1M+ organic reel views and 51.2K Monsoon Offer reach for 900 Kandi Ecopark, plus +141% Instagram follower growth (668 to 1,610) for Melissa Boutique.
+                </p>
               </div>
             </div>
           </div>
 
-          <form class="contact-form-panel reveal" id="contact-form">
-            <h3>Start a Conversation</h3>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Your Name</label>
-                <input id="name" name="name" type="text" placeholder="Enter your name" required />
-              </div>
-              <div class="form-group">
-                <label for="email">Email Address</label>
-                <input id="email" name="email" type="email" placeholder="you@example.com" required />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="service">Service Needed</label>
-              <select id="service" name="service">
-                <option value="Social Media Marketing & Management">Social Media Marketing &amp; Management</option>
-                <option value="SEO & Local SEO Optimization">SEO &amp; Local SEO Optimization</option>
-                <option value="Branding & Visual Content Creation">Branding &amp; Visual Content Creation</option>
-                <option value="Website Design & Development (WordPress)">Website Design &amp; Development (WordPress)</option>
-                <option value="Creative Design (Canva, Adobe Photoshop)">Creative Design (Canva, Adobe Photoshop)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Project Details</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                placeholder="Tell me about your brand, goals, or campaign timeline..."
-                required
-              ></textarea>
-            </div>
-
-            <button type="submit" class="btn btn--accent btn--full">
-              Send Message via Email
-            </button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+          <aside class="faq-cta-box reveal">
+            <h3>Still have questions?</h3>
+            <p>
+              Feel free to get in touch &mdash; I&rsquo;ll gladly clarify the details and help you decide if this is the right fit for your project.
+            </p>
+            <a href="#contact" class="faq-connect-link">connect me.</a>
+          </aside>
         </div>
       </div>
     </section>
+
+    <!-- PRE-FOOTER EDITORIAL TICKER STRIP -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>DIGITAL MARKETER</span>
+        <span>&middot;</span>
+        <span>GRAPHIC DESIGNER</span>
+        <span>&middot;</span>
+        <span>SEO &amp; META ADS</span>
+        <span>&middot;</span>
+        <span>WORDPRESS &amp; AI VIDEO</span>
+        <span>&middot;</span>
+        <span>RIZWANA MA PORTFOLIO</span>
+        <span>&middot;</span>
+        <span>DIGITAL MARKETER</span>
+        <span>&middot;</span>
+        <span>GRAPHIC DESIGNER</span>
+        <span>&middot;</span>
+        <span>SEO &amp; META ADS</span>
+        <span>&middot;</span>
+        <span>WORDPRESS &amp; AI VIDEO</span>
+        <span>&middot;</span>
+        <span>RIZWANA MA PORTFOLIO</span>
+        <span>&middot;</span>
+      </div>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Rizwana MA. Digital Marketer &amp; Graphic Designer.</p>
-      <a href="#hero" class="back-top">Back to top &uarr;</a>
+  <!-- JET BLACK FOOTER & CONTACT SECTION (#000000) -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-shell">
+      <div class="footer-top reveal">
+        <span class="footer-name">RIZWANA MA</span>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="mailto:riswana.info916@gmail.com">EMAIL</a>
+          <a href="tel:+917907661695">PHONE</a>
+        </div>
+      </div>
+
+      <div class="footer-hairline" aria-hidden="true"></div>
+
+      <div class="footer-main">
+        <div class="footer-cta-col reveal">
+          <div class="availability-pill">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>&ldquo;I&rsquo;m available for new opportunities&rdquo;</span>
+          </div>
+
+          <h2 class="footer-headline">Let&rsquo;s work together</h2>
+
+          <div class="direct-contacts">
+            <div class="direct-item">
+              <div>
+                <small>PHONE</small>
+                <a href="tel:+917907661695">+91 7907661695</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="7907661695">Copy</button>
+            </div>
+
+            <div class="direct-item">
+              <div>
+                <small>EMAIL</small>
+                <a href="mailto:riswana.info916@gmail.com">riswana.info916@gmail.com</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="riswana.info916@gmail.com">Copy</button>
+            </div>
+
+            <div class="direct-item">
+              <div>
+                <small>LINKEDIN</small>
+                <a href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA" target="_blank" rel="noopener noreferrer">RIZWANA MA &nearr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="footer-form reveal" id="contact-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option value="Social Media Marketing & Management">Social Media Marketing &amp; Management</option>
+              <option value="SEO & Local SEO Optimization">SEO &amp; Local SEO Optimization</option>
+              <option value="Branding & Visual Content Creation">Branding &amp; Visual Content Creation</option>
+              <option value="Website Design & Development (WordPress)">Website Design &amp; Development (WordPress)</option>
+              <option value="Creative Design (Canva, Adobe Photoshop)">Creative Design (Canva, Adobe Photoshop)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Project Details</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="3"
+              placeholder="Tell me about your brand, goals, or campaign timeline..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="bracket-btn bracket-btn--light">
+              <span class="bracket-corner bracket-corner--left" aria-hidden="true">
+                <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
+              </span>
+              <span class="bracket-btn__text">
+                <span>connect me</span>
+                <span aria-hidden="true">connect me</span>
+              </span>
+              <span class="bracket-corner bracket-corner--right" aria-hidden="true">
+                <svg viewBox="0 0 7 64" fill="none"><path d="M0 0H7V7M0 64H7V57" stroke="currentColor" stroke-width="1.2"/></svg>
+              </span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Giant Architectural Wordmark -->
+      <div class="footer-wordmark reveal" aria-hidden="true">
+        <span>RIZWANA</span>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Rizwana MA. All rights reserved.</p>
+        <a href="#hero" class="back-top">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
 
@@ -622,12 +756,23 @@
   <div class="modal-backdrop" id="project-modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">&times;</button>
-      <span class="project-badge" id="modal-role"></span>
+      <span class="modal-role" id="modal-role"></span>
       <h3 id="modal-title"></h3>
       <p id="modal-summary"></p>
       <ul class="modal-bullets" id="modal-bullets"></ul>
       <div class="modal-footer">
-        <a href="#contact" class="btn btn--accent" id="modal-cta">Discuss a Similar Project</a>
+        <a href="#contact" class="bracket-btn bracket-btn--dark" id="modal-cta">
+          <span class="bracket-corner bracket-corner--left" aria-hidden="true">
+            <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          <span class="bracket-btn__text">
+            <span>discuss project</span>
+            <span aria-hidden="true">discuss project</span>
+          </span>
+          <span class="bracket-corner bracket-corner--right" aria-hidden="true">
+            <svg viewBox="0 0 7 64" fill="none"><path d="M0 0H7V7M0 64H7V57" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+        </a>
       </div>
     </div>
   </div>

@@ -65,36 +65,55 @@ document.addEventListener("DOMContentLoaded", () => {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Mobile drawer
+  // Live India (IST) Clock in Hero
+  const clockEl = document.getElementById("live-clock");
+  const updateClock = () => {
+    if (!clockEl) return;
+    try {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date());
+      clockEl.textContent = `${formatted} IST`;
+    } catch {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+  };
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  // Full-Screen Menu Overlay
   const menuToggle = document.getElementById("menu-toggle");
-  const mobileDrawer = document.getElementById("mobile-drawer");
+  const menuOverlay = document.getElementById("menu-overlay");
   const drawerClose = document.getElementById("drawer-close");
 
-  const setDrawer = (open) => {
-    if (!mobileDrawer || !menuToggle) return;
-    mobileDrawer.classList.toggle("is-open", open);
-    mobileDrawer.setAttribute("aria-hidden", String(!open));
+  const setMenuOpen = (open) => {
+    if (!menuOverlay || !menuToggle) return;
+    menuOverlay.classList.toggle("is-open", open);
+    menuOverlay.setAttribute("aria-hidden", String(!open));
     menuToggle.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
   };
 
-  if (menuToggle) menuToggle.addEventListener("click", () => setDrawer(true));
-  if (drawerClose) drawerClose.addEventListener("click", () => setDrawer(false));
-  if (mobileDrawer) {
-    mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setDrawer(false));
+  if (menuToggle) menuToggle.addEventListener("click", () => setMenuOpen(true));
+  if (drawerClose) drawerClose.addEventListener("click", () => setMenuOpen(false));
+  if (menuOverlay) {
+    menuOverlay.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
     });
   }
 
-  // Staggered reveal timing
+  // Staggered Scroll Reveals
   document.querySelectorAll(".reveal").forEach((el, index) => {
     const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
     const pos = siblings.indexOf(el);
-    const delay = Math.min(Math.max(pos >= 0 ? pos : index, 0) * 95, 380);
+    const delay = Math.min(Math.max(pos >= 0 ? pos : index, 0) * 70, 280);
     el.style.setProperty("--reveal-delay", `${delay}ms`);
   });
 
-  const revealTargets = document.querySelectorAll(".reveal, .clip-reveal");
+  const revealTargets = document.querySelectorAll(".reveal");
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     revealTargets.forEach((el) => el.classList.add("is-visible"));
   } else {
@@ -107,50 +126,18 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
     revealTargets.forEach((el) => observer.observe(el));
   }
 
-  // Smooth metric count-up animation
-  if (!prefersReducedMotion) {
-    document.querySelectorAll("[data-count]").forEach((el) => {
-      const target = parseFloat(el.dataset.count || "0");
-      const prefix = el.dataset.prefix || "";
-      const suffix = el.dataset.suffix || "";
-      const decimals = String(el.dataset.count || "").includes(".") ? 1 : 0;
-      const duration = 1200;
-      const start = performance.now();
-
-      const step = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        const current = (target * eased).toFixed(decimals);
-        el.textContent = `${prefix}${current}${suffix}`;
-        if (progress < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }
-
-  // Apple-style smooth momentum scroll & continuous parallax choreography
-  const modal = document.getElementById("project-modal");
+  // Scroll progress bar & navbar surface adaptation
   const progressBar = document.getElementById("scroll-progress");
-  const floatingHeader = document.getElementById("floating-header");
-  const heroSection = document.getElementById("hero");
-  const heroPortrait = document.querySelector("[data-hero-portrait]");
-  const heroDepthEls = document.querySelectorAll("[data-hero-depth]");
-  const arcOne = document.querySelector(".hero-arc--one");
-  const arcTwo = document.querySelector(".hero-arc--two");
-  const sections = Array.from(document.querySelectorAll("main section[id]"));
-  const floatingAnchors = Array.from(document.querySelectorAll(".floating-nav a[href^='#']"));
+  const siteNav = document.getElementById("site-nav");
+  const footerSection = document.getElementById("contact");
 
   const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
   const getMaxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-  let currentScroll = window.scrollY;
-  let targetScroll = window.scrollY;
-  let isAnimatingScroll = false;
 
   const updateScrollVisuals = (scrollY) => {
     const maxScroll = getMaxScroll();
@@ -160,118 +147,18 @@ document.addEventListener("DOMContentLoaded", () => {
       progressBar.style.transform = `scaleX(${docProgress})`;
     }
 
-    const heroHeight = heroSection ? heroSection.offsetHeight : 760;
-    if (floatingHeader) {
-      floatingHeader.classList.toggle("is-visible", scrollY > heroHeight * 0.58);
-    }
-
-    if (!prefersReducedMotion) {
-      const heroProgress = clamp(scrollY / Math.max(heroHeight, 1), 0, 1);
-
-      if (heroPortrait && window.innerWidth > 1080) {
-        const yOffset = heroProgress * -22;
-        const scale = 1 + heroProgress * 0.025;
-        heroPortrait.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
-      } else if (heroPortrait) {
-        heroPortrait.style.transform = "";
+    if (siteNav) {
+      siteNav.classList.toggle("is-scrolled", scrollY > 40);
+      if (footerSection) {
+        const footerTop = footerSection.getBoundingClientRect().top;
+        siteNav.classList.toggle("is-over-dark", footerTop <= 56);
       }
-
-      heroDepthEls.forEach((el) => {
-        const speed = parseFloat(el.dataset.heroDepth || "0");
-        const shift = scrollY * speed;
-        const fade = 1 - heroProgress * 0.42;
-        el.style.transform = `translate3d(0, ${shift}px, 0)`;
-        el.style.opacity = String(clamp(fade, 0.35, 1));
-      });
-
-      if (arcOne) {
-        arcOne.style.transform = `translate3d(${scrollY * -0.06}px, ${scrollY * 0.12}px, 0)`;
-      }
-      if (arcTwo) {
-        arcTwo.style.transform = `translate3d(${scrollY * 0.05}px, ${scrollY * -0.08}px, 0)`;
-      }
-    }
-
-    const marker = scrollY + 200;
-    let activeId = "";
-    sections.forEach((sec) => {
-      if (marker >= sec.offsetTop) {
-        activeId = sec.id;
-      }
-    });
-    floatingAnchors.forEach((anchor) => {
-      anchor.classList.toggle("is-active", anchor.getAttribute("href") === `#${activeId}`);
-    });
-  };
-
-  const renderSmoothScroll = () => {
-    const diff = targetScroll - currentScroll;
-    if (Math.abs(diff) < 0.35) {
-      currentScroll = targetScroll;
-      window.scrollTo(0, currentScroll);
-      updateScrollVisuals(currentScroll);
-      isAnimatingScroll = false;
-      return;
-    }
-
-    currentScroll += diff * 0.08;
-    window.scrollTo(0, currentScroll);
-    updateScrollVisuals(currentScroll);
-    requestAnimationFrame(renderSmoothScroll);
-  };
-
-  const scrollToSmooth = (destinationY) => {
-    const clampedY = clamp(destinationY, 0, getMaxScroll());
-    if (prefersReducedMotion) {
-      window.scrollTo(0, clampedY);
-      updateScrollVisuals(clampedY);
-      return;
-    }
-    targetScroll = clampedY;
-    if (!isAnimatingScroll) {
-      isAnimatingScroll = true;
-      currentScroll = window.scrollY;
-      requestAnimationFrame(renderSmoothScroll);
     }
   };
 
-  if (!prefersReducedMotion) {
-    window.addEventListener(
-      "wheel",
-      (event) => {
-        const modalOpen = modal && modal.classList.contains("is-open");
-        const drawerOpen = mobileDrawer && mobileDrawer.classList.contains("is-open");
-        if (event.ctrlKey || modalOpen || drawerOpen) return;
-
-        event.preventDefault();
-        if (!isAnimatingScroll) {
-          currentScroll = window.scrollY;
-          targetScroll = window.scrollY;
-        }
-        const delta = clamp(event.deltaY, -180, 180);
-        targetScroll = clamp(targetScroll + delta * 1.1, 0, getMaxScroll());
-        if (!isAnimatingScroll) {
-          isAnimatingScroll = true;
-          requestAnimationFrame(renderSmoothScroll);
-        }
-      },
-      { passive: false }
-    );
-  }
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!isAnimatingScroll) {
-        currentScroll = window.scrollY;
-        targetScroll = window.scrollY;
-        updateScrollVisuals(window.scrollY);
-      }
-    },
-    { passive: true }
-  );
-
+  window.addEventListener("scroll", () => updateScrollVisuals(window.scrollY), { passive: true });
   window.addEventListener("resize", () => updateScrollVisuals(window.scrollY), { passive: true });
+  updateScrollVisuals(window.scrollY);
 
   // Smooth anchor scrolling
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -280,24 +167,22 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!href || href === "#") return;
       if (href === "#hero" || href === "#top") {
         event.preventDefault();
-        scrollToSmooth(0);
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
         return;
       }
       const target = document.querySelector(href);
       if (target) {
         event.preventDefault();
-        const headerOffset = 84;
+        const headerOffset = 66;
         const y = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-        scrollToSmooth(y);
+        window.scrollTo({ top: y, behavior: prefersReducedMotion ? "auto" : "smooth" });
       }
     });
   });
 
-  updateScrollVisuals(window.scrollY);
-
-  // Project category filtering
+  // Portfolio category filtering
   const filterButtons = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+  const workCards = document.querySelectorAll(".work-card");
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter;
@@ -308,14 +193,36 @@ document.addEventListener("DOMContentLoaded", () => {
       button.classList.add("is-active");
       button.setAttribute("aria-selected", "true");
 
-      projectCards.forEach((card) => {
+      workCards.forEach((card) => {
         const matches = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-hidden", !matches);
       });
     });
   });
 
+  // FAQ Accordion
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const questionBtn = item.querySelector(".faq-question");
+    if (!questionBtn) return;
+
+    questionBtn.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      faqItems.forEach((other) => {
+        other.classList.remove("is-open");
+        const otherBtn = other.querySelector(".faq-question");
+        if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+      });
+
+      if (willOpen) {
+        item.classList.add("is-open");
+        questionBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
   // Case study modal
+  const modal = document.getElementById("project-modal");
   const modalClose = document.getElementById("modal-close");
   const modalRole = document.getElementById("modal-role");
   const modalTitle = document.getElementById("modal-title");
@@ -359,10 +266,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.target === modal) closeModal();
     });
   }
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (modal && modal.classList.contains("is-open")) closeModal();
-      if (mobileDrawer && mobileDrawer.classList.contains("is-open")) setDrawer(false);
+      if (menuOverlay && menuOverlay.classList.contains("is-open")) setMenuOpen(false);
     }
   });
 
