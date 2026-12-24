@@ -778,38 +778,38 @@ button {
   color: var(--ink-charcoal);
 }
 
-.about-facts {
+.about-metrics {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   padding: 22px 0;
   border-top: 1px solid var(--line-light);
   border-bottom: 1px solid var(--line-light);
 }
 
-.fact-label {
+.metric-cell strong {
   display: block;
-  margin-bottom: 10px;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  color: var(--ink-charcoal);
+}
+
+.metric-cell span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
   color: var(--ink-muted);
 }
 
-.fact-list {
+.section-kicker {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  font-size: 13.5px;
+  max-width: 38ch;
+  font-size: 14px;
   line-height: 1.45;
-  color: var(--ink-body-muted);
-}
-
-.fact-list strong {
-  color: var(--ink-charcoal);
-  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .about-links-row {
@@ -849,7 +849,311 @@ button {
 }
 
 /* =====================================================
-   02 /portfolio — ASYMMETRIC EDITORIAL WORKS GRID
+   02 /experience — WORKED BRAND LOGOS & TIMELINE (#f2f2f2)
+   ===================================================== */
+.experience-canvas,
+.education-canvas {
+  padding-left: clamp(0px, 14vw, var(--indent-desktop));
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.brand-logos-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.brand-logo-tile {
+  background: var(--bg-white);
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.35s var(--ease-expo), border-color 0.25s ease, box-shadow 0.35s var(--ease-expo);
+}
+
+.brand-logo-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--ink-charcoal);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+}
+
+.brand-logo-mark {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: var(--ink-charcoal);
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.brand-logo-tile:hover .brand-logo-mark {
+  transform: scale(1.06);
+}
+
+.brand-logo-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-logo-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-charcoal);
+}
+
+.brand-logo-text span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.35fr);
+  gap: 28px 48px;
+  padding: 36px 0;
+  border-top: 1px solid var(--line-light);
+  align-items: start;
+}
+
+.exp-row:last-child {
+  border-bottom: 1px solid var(--line-light);
+}
+
+.exp-row__left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exp-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.exp-brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.exp-brand-badge svg {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  color: var(--ink-charcoal);
+}
+
+.exp-brand-badge h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--ink-charcoal);
+}
+
+.exp-location {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.exp-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exp-role-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exp-role-line h4 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: var(--ink-charcoal);
+}
+
+.exp-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-white);
+  border: 1px solid #dedede;
+  color: var(--ink-charcoal);
+}
+
+.exp-row__body p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-body-muted);
+}
+
+.exp-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.exp-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e7e7e5;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-charcoal);
+}
+
+.exp-case-btn {
+  margin-left: auto;
+  border: 1px solid var(--ink-charcoal);
+  background: var(--ink-charcoal);
+  color: var(--ink-white);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.exp-case-btn:hover {
+  background: transparent;
+  color: var(--ink-charcoal);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   03 /education — ACADEMIC & CREDENTIAL CARDS (#ffffff)
+   ===================================================== */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.edu-card {
+  background: var(--bg-gray);
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  min-height: 290px;
+  transition: transform 0.4s var(--ease-expo), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--ink-charcoal);
+  background: var(--bg-white);
+}
+
+.edu-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.edu-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.edu-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--bg-white);
+  border: 1px solid #e0e0e0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-charcoal);
+}
+
+.edu-emblem svg {
+  width: 24px;
+  height: 24px;
+}
+
+.edu-card__main h3 {
+  margin: 0 0 6px;
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: var(--ink-charcoal);
+}
+
+.edu-inst {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-charcoal);
+}
+
+.edu-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-body-muted);
+}
+
+.edu-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-light);
+}
+
+.edu-card__foot span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-white);
+  border: 1px solid #e0e0e0;
+  color: var(--ink-charcoal);
+}
+
+/* =====================================================
+   04 /portfolio — ASYMMETRIC EDITORIAL WORKS GRID
    ===================================================== */
 .filter-bar {
   display: flex;
@@ -953,9 +1257,9 @@ button {
 }
 
 .work-visual--melissa {
-  background: #f2f2f2;
+  background: #ffffff;
   color: #242424;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #dedede;
 }
 
 .work-visual--beebyt-smm {
@@ -1116,7 +1420,7 @@ button {
 }
 
 .mini-card {
-  background: var(--bg-white);
+  background: var(--bg-gray);
   border: 1px solid #e3e3e3;
   border-radius: 8px;
   padding: 20px 18px;
@@ -1701,6 +2005,8 @@ button {
 @media (max-width: 1199px) {
   .about-statement,
   .about-split,
+  .experience-canvas,
+  .education-canvas,
   .portfolio-canvas,
   .services-canvas,
   .faq-header,
@@ -1713,10 +2019,17 @@ button {
     display: none;
   }
 
+  .brand-logos-strip,
+  .edu-grid,
+  .exp-row,
   .service-item__grid,
   .faq-grid,
   .footer-main {
     grid-template-columns: 1fr;
+  }
+
+  .exp-case-btn {
+    margin-left: 0;
   }
 
   .work-card--large,
@@ -1750,7 +2063,7 @@ button {
   }
 
   .about-split,
-  .about-facts,
+  .about-metrics,
   .form-grid,
   .service-item__tags {
     grid-template-columns: 1fr;
