@@ -84,13 +84,35 @@ document.addEventListener("DOMContentLoaded", () => {
   updateClock();
   setInterval(updateClock, 15000);
 
-  // Full-Screen Menu Overlay
+  // Origin-Aware Full-Screen Menu Overlay (grows smoothly out of the menu button)
   const menuToggle = document.getElementById("menu-toggle");
   const menuOverlay = document.getElementById("menu-overlay");
   const drawerClose = document.getElementById("drawer-close");
 
+  if (menuOverlay) {
+    menuOverlay.querySelectorAll(".overlay-link").forEach((link, idx) => {
+      link.style.setProperty("--item-idx", String(idx));
+    });
+  }
+
+  const updateMenuOrigin = () => {
+    if (!menuOverlay || !menuToggle) return;
+    const rect = menuToggle.getBoundingClientRect();
+    const ox = rect.left + rect.width / 2;
+    const oy = rect.top + rect.height / 2;
+    const maxRadius = Math.hypot(
+      Math.max(ox, window.innerWidth - ox),
+      Math.max(oy, window.innerHeight - oy)
+    ) + 32;
+
+    menuOverlay.style.setProperty("--menu-ox", `${ox.toFixed(1)}px`);
+    menuOverlay.style.setProperty("--menu-oy", `${oy.toFixed(1)}px`);
+    menuOverlay.style.setProperty("--menu-radius", `${maxRadius.toFixed(1)}px`);
+  };
+
   const setMenuOpen = (open) => {
     if (!menuOverlay || !menuToggle) return;
+    updateMenuOrigin();
     menuOverlay.classList.toggle("is-open", open);
     menuOverlay.setAttribute("aria-hidden", String(!open));
     menuToggle.setAttribute("aria-expanded", String(open));
@@ -105,28 +127,76 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Staggered Scroll Reveals
+  // Skeleton Handoff Shimmer Reveal (Shimmer itself reveals content)
+  const skeletonTargets = document.querySelectorAll(
+    ".about-photo-wrap, .about-details, .brand-logos-strip, .exp-row, .edu-card, .work-card, .service-item, .faq-cta-box"
+  );
+
+  const createSkeletonLayer = () => {
+    const layer = document.createElement("div");
+    layer.className = "skel-layer";
+    layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML =
+      '<div class="skel-bone skel-bone--sm"></div>' +
+      '<div class="skel-bone skel-bone--lg"></div>' +
+      '<div class="skel-bone skel-bone--md"></div>' +
+      '<div class="skel-sweep"></div>';
+    return layer;
+  };
+
+  if (!prefersReducedMotion) {
+    skeletonTargets.forEach((el) => {
+      el.classList.add("skel-card");
+      el.appendChild(createSkeletonLayer());
+    });
+  }
+
+  const triggerSkeletonHandoff = (el, delayMs = 0) => {
+    if (prefersReducedMotion || !el.classList.contains("skel-card")) {
+      el.classList.add("is-visible");
+      return;
+    }
+
+    el.style.setProperty("--reveal-delay", `${delayMs}ms`);
+    el.classList.remove("is-settled", "is-visible", "is-handing-off");
+    void el.offsetWidth;
+    el.classList.add("is-handing-off");
+
+    clearTimeout(el._skelTimer);
+    el._skelTimer = setTimeout(() => {
+      el.classList.add("is-visible", "is-settled");
+      el.classList.remove("is-handing-off");
+    }, delayMs + 680);
+  };
+
+  // Staggered Scroll Reveals & Skeleton Handoff Observer
   document.querySelectorAll(".reveal").forEach((el, index) => {
     const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
     const pos = siblings.indexOf(el);
-    const delay = Math.min(Math.max(pos >= 0 ? pos : index, 0) * 70, 280);
+    const delay = Math.min(Math.max(pos >= 0 ? pos : index, 0) * 65, 240);
     el.style.setProperty("--reveal-delay", `${delay}ms`);
   });
 
   const revealTargets = document.querySelectorAll(".reveal");
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    revealTargets.forEach((el) => el.classList.add("is-visible"));
+    revealTargets.forEach((el) => el.classList.add("is-visible", "is-settled"));
   } else {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            const target = entry.target;
+            if (target.classList.contains("skel-card")) {
+              const delayVal = parseInt(getComputedStyle(target).getPropertyValue("--reveal-delay") || "0", 10) || 0;
+              triggerSkeletonHandoff(target, delayVal);
+            } else {
+              target.classList.add("is-visible");
+            }
+            observer.unobserve(target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
     revealTargets.forEach((el) => observer.observe(el));
   }
@@ -283,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Experience company filter (Tab Pill Glide)
+  // Experience company filter (Tab Pill Glide + Skeleton Handoff)
   const expFilterContainer = document.querySelector(".exp-filter");
   const expRows = document.querySelectorAll(".exp-row[data-exp-company]");
   if (expFilterContainer) {
@@ -291,15 +361,20 @@ document.addEventListener("DOMContentLoaded", () => {
       button.addEventListener("click", () => {
         const company = button.dataset.expFilter;
         positionGlidePill(expFilterContainer, button, false);
+        let visibleIdx = 0;
         expRows.forEach((row) => {
           const matches = company === "all" || row.dataset.expCompany === company;
           row.classList.toggle("is-hidden", !matches);
+          if (matches) {
+            triggerSkeletonHandoff(row, visibleIdx * 55);
+            visibleIdx += 1;
+          }
         });
       });
     });
   }
 
-  // Portfolio category filtering (Tab Pill Glide)
+  // Portfolio category filtering (Tab Pill Glide + Skeleton Handoff)
   const filterContainer = document.querySelector(".filter-bar");
   const workCards = document.querySelectorAll(".work-card");
   if (filterContainer) {
@@ -307,9 +382,14 @@ document.addEventListener("DOMContentLoaded", () => {
       button.addEventListener("click", () => {
         const filter = button.dataset.filter;
         positionGlidePill(filterContainer, button, false);
+        let visibleIdx = 0;
         workCards.forEach((card) => {
           const matches = filter === "all" || card.dataset.category === filter;
           card.classList.toggle("is-hidden", !matches);
+          if (matches) {
+            triggerSkeletonHandoff(card, visibleIdx * 55);
+            visibleIdx += 1;
+          }
         });
       });
     });
