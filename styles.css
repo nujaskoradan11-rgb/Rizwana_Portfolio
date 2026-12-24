@@ -518,6 +518,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-tomato);
 }
 
 .role-label {
@@ -540,9 +542,20 @@ button {
 }
 
 .hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 11px;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
+}
+
+.hero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-tomato);
+  box-shadow: 0 0 8px rgba(217, 67, 38, 0.75);
 }
 
 .hero__bottom {
@@ -595,15 +608,15 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 26px;
-  padding: 0 9px;
+  height: 30px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid rgba(21, 50, 36, 0.24);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink-charcoal);
-  background: rgba(250, 247, 242, 0.72);
+  background: rgba(250, 247, 242, 0.78);
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -611,6 +624,10 @@ button {
   background: var(--accent-tomato);
   color: #ffffff;
   border-color: var(--accent-tomato);
+}
+
+.ticker-accent {
+  color: var(--accent-tomato);
 }
 
 /* Giant Hero Ticker */
