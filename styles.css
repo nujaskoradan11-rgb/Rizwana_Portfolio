@@ -189,6 +189,108 @@ button {
 }
 
 /* =====================================================
+   UNIVERSAL MAGNETIC TRANSITION & ELASTIC TAB PILL GLIDE
+   ===================================================== */
+.magnetic-el {
+  will-change: transform;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--btn-scale, 1));
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.32s var(--ease-expo);
+}
+
+.magnetic-el.is-pressing {
+  --btn-scale: 0.93;
+  transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.magnetic-el.is-clicking {
+  --btn-scale: 1.04;
+  transition: transform 0.26s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.tab-glide {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.glide-pill {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: auto;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: var(--ink-charcoal);
+  z-index: 0;
+  pointer-events: none;
+  will-change: left, right, top, height;
+}
+
+.tab-glide__item {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.28s ease, opacity 0.22s ease;
+}
+
+/* Top Navbar Tab Pill Glide */
+.nav-glide {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.nav-glide__item {
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-muted);
+}
+
+.nav-glide__item:hover {
+  color: var(--ink-black);
+}
+
+.nav-glide__item.is-active {
+  color: var(--ink-white);
+}
+
+.site-nav.is-over-dark .nav-glide {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.site-nav.is-over-dark .nav-glide .glide-pill {
+  background: var(--ink-white);
+}
+
+.site-nav.is-over-dark .nav-glide__item {
+  color: var(--ink-subtle);
+}
+
+.site-nav.is-over-dark .nav-glide__item:hover {
+  color: var(--ink-white);
+}
+
+.site-nav.is-over-dark .nav-glide__item.is-active {
+  color: var(--ink-black);
+}
+
+/* =====================================================
    FULL-SCREEN MENU OVERLAY
    ===================================================== */
 .menu-overlay {
@@ -647,6 +749,11 @@ button {
   text-decoration: none;
 }
 
+.bracket-btn .bracket-btn__text {
+  transform: translate3d(calc(var(--tx, 0px) * 0.25), calc(var(--ty, 0px) * 0.25), 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .bracket-btn--dark {
   color: var(--ink-charcoal);
 }
@@ -857,6 +964,37 @@ button {
   display: flex;
   flex-direction: column;
   gap: 56px;
+}
+
+/* Experience Focus Filter Bar */
+.exp-filter-wrap {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.exp-filter {
+  background: var(--bg-white);
+  border: 1px solid #e0e0e0;
+}
+
+.exp-filter-btn {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-muted);
+}
+
+.exp-filter-btn:hover {
+  color: var(--ink-charcoal);
+}
+
+.exp-filter-btn.is-active {
+  color: var(--ink-white);
+}
+
+.exp-row.is-hidden {
+  display: none;
 }
 
 .brand-logos-strip {
@@ -1305,33 +1443,24 @@ button {
    04 /portfolio — ASYMMETRIC EDITORIAL WORKS GRID
    ===================================================== */
 .filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  background: var(--bg-white);
+  border: 1px solid #e0e0e0;
 }
 
 .filter-btn {
-  border: 1px solid var(--line-light);
-  background: transparent;
-  color: var(--ink-muted);
-  border-radius: 999px;
   padding: 8px 16px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  color: var(--ink-muted);
 }
 
 .filter-btn:hover {
   color: var(--ink-charcoal);
-  border-color: var(--ink-charcoal);
 }
 
 .filter-btn.is-active {
-  background: var(--ink-charcoal);
   color: var(--ink-white);
-  border-color: var(--ink-charcoal);
 }
 
 .portfolio-canvas {
@@ -1934,6 +2063,40 @@ button {
   color: var(--ink-black);
 }
 
+/* Dark Footer Service Selector (Tab Pill Glide) */
+.service-glide {
+  width: 100%;
+  background: #0d0d0d;
+  border: 1px solid #262626;
+  border-radius: 14px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.service-glide .glide-pill {
+  background: var(--ink-white);
+  border-radius: 10px;
+}
+
+.service-glide-btn {
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-subtle);
+  text-align: center;
+  border-radius: 10px;
+}
+
+.service-glide-btn:hover {
+  color: var(--ink-white);
+}
+
+.service-glide-btn.is-active {
+  color: var(--ink-black);
+}
+
 /* Dark Minimal Form */
 .footer-form {
   display: flex;
@@ -2159,6 +2322,10 @@ button {
    RESPONSIVE BREAKPOINTS (1199px Tablet & 809px Mobile)
    ===================================================== */
 @media (max-width: 1199px) {
+  .nav-glide {
+    display: none;
+  }
+
   .about-statement,
   .about-split,
   .experience-canvas,
@@ -2254,6 +2421,8 @@ button {
   }
 
   .reveal,
+  .glide-pill,
+  .magnetic-el,
   .bracket-corner,
   .bracket-btn__text span {
     transition: none;

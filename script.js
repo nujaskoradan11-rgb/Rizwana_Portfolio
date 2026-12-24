@@ -131,10 +131,87 @@ document.addEventListener("DOMContentLoaded", () => {
     revealTargets.forEach((el) => observer.observe(el));
   }
 
-  // Scroll progress bar & navbar surface adaptation
+  // Elastic Tab Pill Glide System (front edge moves first, back edge catches up)
+  const glideContainers = Array.from(document.querySelectorAll("[data-glide-tabs]"));
+
+  const positionGlidePill = (container, targetEl, instant = false) => {
+    const pill = container.querySelector(".glide-pill");
+    if (!pill || !targetEl || container.offsetParent === null) return;
+
+    const items = Array.from(container.querySelectorAll(".tab-glide__item"));
+    const targetIndex = items.indexOf(targetEl);
+    if (targetIndex === -1) return;
+
+    const prevIndex = typeof container._glideIndex === "number" ? container._glideIndex : targetIndex;
+    const targetLeft = targetEl.offsetLeft;
+    const targetRight = Math.max(0, container.clientWidth - (targetEl.offsetLeft + targetEl.offsetWidth));
+    const targetTop = targetEl.offsetTop;
+    const targetHeight = targetEl.offsetHeight;
+
+    items.forEach((item) => {
+      const active = item === targetEl;
+      item.classList.toggle("is-active", active);
+      if (item.hasAttribute("aria-selected")) item.setAttribute("aria-selected", String(active));
+      if (item.hasAttribute("aria-checked")) item.setAttribute("aria-checked", String(active));
+    });
+
+    if (instant || prefersReducedMotion || prevIndex === targetIndex) {
+      pill.style.transition = "none";
+      pill.style.left = `${targetLeft}px`;
+      pill.style.right = `${targetRight}px`;
+      pill.style.top = `${targetTop}px`;
+      pill.style.height = `${targetHeight}px`;
+      void pill.offsetWidth;
+    } else if (targetIndex > prevIndex) {
+      // Moving right: right (front) edge leaps first, left (back) edge catches up
+      pill.style.transition =
+        "right 220ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, " +
+        "left 430ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, " +
+        "top 320ms cubic-bezier(0.22, 1, 0.36, 1), " +
+        "height 320ms cubic-bezier(0.22, 1, 0.36, 1), " +
+        "background-color 250ms ease";
+      pill.style.left = `${targetLeft}px`;
+      pill.style.right = `${targetRight}px`;
+      pill.style.top = `${targetTop}px`;
+      pill.style.height = `${targetHeight}px`;
+    } else {
+      // Moving left: left (front) edge leaps first, right (back) edge catches up
+      pill.style.transition =
+        "left 220ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, " +
+        "right 430ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, " +
+        "top 320ms cubic-bezier(0.22, 1, 0.36, 1), " +
+        "height 320ms cubic-bezier(0.22, 1, 0.36, 1), " +
+        "background-color 250ms ease";
+      pill.style.left = `${targetLeft}px`;
+      pill.style.right = `${targetRight}px`;
+      pill.style.top = `${targetTop}px`;
+      pill.style.height = `${targetHeight}px`;
+    }
+
+    container._glideIndex = targetIndex;
+  };
+
+  const syncAllGlidePills = () => {
+    glideContainers.forEach((container) => {
+      const activeItem = container.querySelector(".tab-glide__item.is-active") || container.querySelector(".tab-glide__item");
+      if (activeItem) positionGlidePill(container, activeItem, true);
+    });
+  };
+
+  syncAllGlidePills();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncAllGlidePills);
+  }
+
+  // Scroll progress bar, navbar contrast & nav Tab Pill Glide scroll-spy
   const progressBar = document.getElementById("scroll-progress");
   const siteNav = document.getElementById("site-nav");
   const footerSection = document.getElementById("contact");
+  const navGlide = document.querySelector("[data-nav-glide]");
+  const trackedSections = ["about", "experience", "education", "portfolio", "services", "contact"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  let navGlideLockUntil = 0;
 
   const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
   const getMaxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -154,17 +231,43 @@ document.addEventListener("DOMContentLoaded", () => {
         siteNav.classList.toggle("is-over-dark", footerTop <= 56);
       }
     }
+
+    if (navGlide && Date.now() > navGlideLockUntil && trackedSections.length) {
+      const marker = scrollY + 200;
+      let activeId = trackedSections[0].id;
+      trackedSections.forEach((sec) => {
+        if (marker >= sec.offsetTop) activeId = sec.id;
+      });
+      if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+        activeId = "contact";
+      }
+      const targetNavBtn = navGlide.querySelector(`[data-section="${activeId}"]`);
+      if (targetNavBtn && !targetNavBtn.classList.contains("is-active")) {
+        positionGlidePill(navGlide, targetNavBtn, false);
+      }
+    }
   };
 
   window.addEventListener("scroll", () => updateScrollVisuals(window.scrollY), { passive: true });
-  window.addEventListener("resize", () => updateScrollVisuals(window.scrollY), { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      updateScrollVisuals(window.scrollY);
+      syncAllGlidePills();
+    },
+    { passive: true }
+  );
   updateScrollVisuals(window.scrollY);
 
-  // Smooth anchor scrolling
+  // Smooth anchor scrolling (with instant Tab Pill Glide trigger on nav items)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
       const href = anchor.getAttribute("href");
       if (!href || href === "#") return;
+      if (navGlide && anchor.closest("[data-nav-glide]")) {
+        navGlideLockUntil = Date.now() + 850;
+        positionGlidePill(navGlide, anchor, false);
+      }
       if (href === "#hero" || href === "#top") {
         event.preventDefault();
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
@@ -180,25 +283,49 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Portfolio category filtering
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const workCards = document.querySelectorAll(".work-card");
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      filterButtons.forEach((btn) => {
-        btn.classList.remove("is-active");
-        btn.setAttribute("aria-selected", "false");
-      });
-      button.classList.add("is-active");
-      button.setAttribute("aria-selected", "true");
-
-      workCards.forEach((card) => {
-        const matches = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("is-hidden", !matches);
+  // Experience company filter (Tab Pill Glide)
+  const expFilterContainer = document.querySelector(".exp-filter");
+  const expRows = document.querySelectorAll(".exp-row[data-exp-company]");
+  if (expFilterContainer) {
+    expFilterContainer.querySelectorAll(".exp-filter-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const company = button.dataset.expFilter;
+        positionGlidePill(expFilterContainer, button, false);
+        expRows.forEach((row) => {
+          const matches = company === "all" || row.dataset.expCompany === company;
+          row.classList.toggle("is-hidden", !matches);
+        });
       });
     });
-  });
+  }
+
+  // Portfolio category filtering (Tab Pill Glide)
+  const filterContainer = document.querySelector(".filter-bar");
+  const workCards = document.querySelectorAll(".work-card");
+  if (filterContainer) {
+    filterContainer.querySelectorAll(".filter-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        positionGlidePill(filterContainer, button, false);
+        workCards.forEach((card) => {
+          const matches = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !matches);
+        });
+      });
+    });
+  }
+
+  // Contact Form Service Selector (Tab Pill Glide)
+  const serviceContainer = document.querySelector(".service-glide");
+  const serviceInput = document.getElementById("service");
+  if (serviceContainer && serviceInput) {
+    serviceContainer.querySelectorAll(".service-glide-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        positionGlidePill(serviceContainer, button, false);
+        serviceInput.value = button.dataset.serviceVal || button.textContent.trim();
+      });
+    });
+  }
 
   // FAQ Accordion
   const faqItems = document.querySelectorAll(".faq-item");
@@ -221,42 +348,53 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Smooth Magnetic Hover + Click Transition for Experience Case Study Buttons
-  document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+  // Global Smooth Magnetic Hover & Click Physics
+  document.querySelectorAll(".magnetic-btn, .magnetic-el").forEach((el) => {
     if (prefersReducedMotion) return;
 
+    const isLarge = el.classList.contains("bracket-btn");
+    const strengthX = isLarge ? 0.16 : 0.3;
+    const strengthY = isLarge ? 0.24 : 0.38;
+
     const resetMagnet = () => {
-      btn.style.setProperty("--tx", "0px");
-      btn.style.setProperty("--ty", "0px");
-      btn.classList.remove("is-pressing");
+      el.style.setProperty("--tx", "0px");
+      el.style.setProperty("--ty", "0px");
+      el.classList.remove("is-pressing");
     };
 
-    btn.addEventListener("pointermove", (event) => {
+    el.addEventListener("pointermove", (event) => {
       if (event.pointerType === "touch") return;
-      const rect = btn.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
       const relX = event.clientX - rect.left;
       const relY = event.clientY - rect.top;
-      const offsetX = (relX - rect.width / 2) * 0.32;
-      const offsetY = (relY - rect.height / 2) * 0.42;
+      const offsetX = (relX - rect.width / 2) * strengthX;
+      const offsetY = (relY - rect.height / 2) * strengthY;
 
-      btn.style.setProperty("--tx", `${offsetX.toFixed(2)}px`);
-      btn.style.setProperty("--ty", `${offsetY.toFixed(2)}px`);
-      btn.style.setProperty("--mx", `${((relX / rect.width) * 100).toFixed(1)}%`);
-      btn.style.setProperty("--my", `${((relY / rect.height) * 100).toFixed(1)}%`);
+      el.style.setProperty("--tx", `${offsetX.toFixed(2)}px`);
+      el.style.setProperty("--ty", `${offsetY.toFixed(2)}px`);
+      el.style.setProperty("--mx", `${((relX / rect.width) * 100).toFixed(1)}%`);
+      el.style.setProperty("--my", `${((relY / rect.height) * 100).toFixed(1)}%`);
     });
 
-    btn.addEventListener("pointerdown", (event) => {
-      const rect = btn.getBoundingClientRect();
+    el.addEventListener("pointerdown", (event) => {
+      const rect = el.getBoundingClientRect();
       const relX = event.clientX ? event.clientX - rect.left : rect.width / 2;
       const relY = event.clientY ? event.clientY - rect.top : rect.height / 2;
-      btn.style.setProperty("--rx", `${relX.toFixed(1)}px`);
-      btn.style.setProperty("--ry", `${relY.toFixed(1)}px`);
-      btn.classList.add("is-pressing");
+      el.style.setProperty("--rx", `${relX.toFixed(1)}px`);
+      el.style.setProperty("--ry", `${relY.toFixed(1)}px`);
+      el.classList.add("is-pressing");
     });
 
-    btn.addEventListener("pointerup", () => btn.classList.remove("is-pressing"));
-    btn.addEventListener("pointerleave", resetMagnet);
-    btn.addEventListener("pointercancel", resetMagnet);
+    el.addEventListener("pointerup", () => {
+      el.classList.remove("is-pressing");
+      if (!el.classList.contains("exp-case-btn")) {
+        el.classList.add("is-clicking");
+        setTimeout(() => el.classList.remove("is-clicking"), 220);
+      }
+    });
+
+    el.addEventListener("pointerleave", resetMagnet);
+    el.addEventListener("pointercancel", resetMagnet);
   });
 
   // Case study modal
@@ -377,6 +515,13 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = `mailto:riswana.info916@gmail.com?subject=${subject}&body=${body}`;
       formStatus.textContent = "Opening your email app to send this message to riswana.info916@gmail.com.";
       contactForm.reset();
+      if (serviceContainer && serviceInput) {
+        const firstServiceBtn = serviceContainer.querySelector(".service-glide-btn");
+        if (firstServiceBtn) {
+          positionGlidePill(serviceContainer, firstServiceBtn, false);
+          serviceInput.value = firstServiceBtn.dataset.serviceVal || "Social Media Marketing & Management";
+        }
+      }
     });
   }
 });

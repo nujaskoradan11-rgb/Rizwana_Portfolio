@@ -28,8 +28,18 @@
         <a href="mailto:riswana.info916@gmail.com" class="nav-email">riswana.info916@gmail.com</a>
       </div>
 
+      <nav class="nav-glide tab-glide" data-glide-tabs data-nav-glide aria-label="Quick Section Navigation">
+        <span class="glide-pill" aria-hidden="true"></span>
+        <a href="#about" class="nav-glide__item tab-glide__item is-active" data-section="about">About</a>
+        <a href="#experience" class="nav-glide__item tab-glide__item" data-section="experience">Experience</a>
+        <a href="#education" class="nav-glide__item tab-glide__item" data-section="education">Education</a>
+        <a href="#portfolio" class="nav-glide__item tab-glide__item" data-section="portfolio">Work</a>
+        <a href="#services" class="nav-glide__item tab-glide__item" data-section="services">Services</a>
+        <a href="#contact" class="nav-glide__item tab-glide__item" data-section="contact">Contact</a>
+      </nav>
+
       <button
-        class="menu-trigger"
+        class="menu-trigger magnetic-el"
         id="menu-toggle"
         type="button"
         aria-label="Open navigation menu"
@@ -46,7 +56,7 @@
     <div class="menu-overlay__inner">
       <div class="menu-overlay__top">
         <span class="nav-brand nav-brand--light">RIZWANA MA</span>
-        <button class="menu-close" id="drawer-close" type="button" aria-label="Close navigation menu">
+        <button class="menu-close magnetic-el" id="drawer-close" type="button" aria-label="Close navigation menu">
           <span>CLOSE</span>
           <span aria-hidden="true">&times;</span>
         </button>
@@ -112,9 +122,9 @@
                 Designs that inspire. Strategies that grow.
               </p>
               <div class="hero__socials">
-                <a href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">LI</a>
-                <a href="mailto:riswana.info916@gmail.com" class="social-pill" aria-label="Email">EM</a>
-                <a href="tel:+917907661695" class="social-pill" aria-label="Phone">PH</a>
+                <a href="https://www.linkedin.com/search/results/all/?keywords=RIZWANA%20MA" target="_blank" rel="noopener noreferrer" class="social-pill magnetic-el" aria-label="LinkedIn">LI</a>
+                <a href="mailto:riswana.info916@gmail.com" class="social-pill magnetic-el" aria-label="Email">EM</a>
+                <a href="tel:+917907661695" class="social-pill magnetic-el" aria-label="Phone">PH</a>
               </div>
             </div>
           </div>
@@ -193,7 +203,7 @@
               </div>
 
               <!-- Signature Corner-Bracket Button -->
-              <a href="#contact" class="bracket-btn bracket-btn--dark">
+              <a href="#contact" class="bracket-btn bracket-btn--dark magnetic-el">
                 <span class="bracket-corner bracket-corner--left" aria-hidden="true">
                   <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
                 </span>
@@ -232,6 +242,17 @@
         </div>
 
         <div class="experience-canvas">
+          <!-- Experience Focus Filter (Tab Pill Glide) -->
+          <div class="exp-filter-wrap reveal">
+            <div class="exp-filter tab-glide" data-glide-tabs role="tablist" aria-label="Filter experience by company">
+              <span class="glide-pill" aria-hidden="true"></span>
+              <button class="exp-filter-btn tab-glide__item is-active" data-exp-filter="all" role="tab" aria-selected="true">All Roles</button>
+              <button class="exp-filter-btn tab-glide__item" data-exp-filter="ecopark" role="tab" aria-selected="false">900 Kandi</button>
+              <button class="exp-filter-btn tab-glide__item" data-exp-filter="melissa" role="tab" aria-selected="false">Melissa Boutique</button>
+              <button class="exp-filter-btn tab-glide__item" data-exp-filter="beebyt" role="tab" aria-selected="false">Beebyt Hub</button>
+            </div>
+          </div>
+
           <!-- Worked Company Logo Strip -->
           <div class="brand-logos-strip reveal" aria-label="Companies worked with">
             <div class="brand-logo-tile">
@@ -271,7 +292,7 @@
 
           <!-- Detailed Experience Timeline Rows -->
           <div class="exp-list">
-            <article class="exp-row reveal">
+            <article class="exp-row reveal" data-exp-company="ecopark">
               <div class="exp-row__left">
                 <span class="exp-index">01</span>
                 <div class="exp-brand-badge">
@@ -308,7 +329,7 @@
               </div>
             </article>
 
-            <article class="exp-row reveal">
+            <article class="exp-row reveal" data-exp-company="melissa">
               <div class="exp-row__left">
                 <span class="exp-index">02</span>
                 <div class="exp-brand-badge">
@@ -346,7 +367,7 @@
               </div>
             </article>
 
-            <article class="exp-row reveal">
+            <article class="exp-row reveal" data-exp-company="beebyt">
               <div class="exp-row__left">
                 <span class="exp-index">03</span>
                 <div class="exp-brand-badge">
@@ -500,11 +521,12 @@
             <h2 class="heading-xl">portfolio</h2>
           </div>
 
-          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-            <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter-btn" data-filter="marketing" role="tab" aria-selected="false">Social &amp; Ads</button>
-            <button class="filter-btn" data-filter="design" role="tab" aria-selected="false">Graphic Design</button>
-            <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI Video</button>
+          <div class="filter-bar tab-glide" data-glide-tabs role="tablist" aria-label="Filter projects by category">
+            <span class="glide-pill" aria-hidden="true"></span>
+            <button class="filter-btn tab-glide__item is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn tab-glide__item" data-filter="marketing" role="tab" aria-selected="false">Social &amp; Ads</button>
+            <button class="filter-btn tab-glide__item" data-filter="design" role="tab" aria-selected="false">Graphic Design</button>
+            <button class="filter-btn tab-glide__item" data-filter="ai" role="tab" aria-selected="false">AI Video</button>
           </div>
         </div>
 
@@ -640,7 +662,7 @@
           </div>
 
           <div class="portfolio-cta reveal">
-            <a href="#services" class="bracket-btn bracket-btn--dark">
+            <a href="#services" class="bracket-btn bracket-btn--dark magnetic-el">
               <span class="bracket-corner bracket-corner--left" aria-hidden="true">
                 <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
               </span>
@@ -774,7 +796,7 @@
           </div>
 
           <div class="services-cta reveal">
-            <a href="#contact" class="bracket-btn bracket-btn--dark">
+            <a href="#contact" class="bracket-btn bracket-btn--dark magnetic-el">
               <span class="bracket-corner bracket-corner--left" aria-hidden="true">
                 <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
               </span>
@@ -874,7 +896,7 @@
             <p>
               Feel free to get in touch &mdash; I&rsquo;ll gladly clarify the details and help you decide if this is the right fit for your project.
             </p>
-            <a href="#contact" class="faq-connect-link">connect me.</a>
+            <a href="#contact" class="faq-connect-link magnetic-el">connect me.</a>
           </aside>
         </div>
       </div>
@@ -936,7 +958,7 @@
                 <small>PHONE</small>
                 <a href="tel:+917907661695">+91 7907661695</a>
               </div>
-              <button class="copy-btn" type="button" data-copy="7907661695">Copy</button>
+              <button class="copy-btn magnetic-el" type="button" data-copy="7907661695">Copy</button>
             </div>
 
             <div class="direct-item">
@@ -944,7 +966,7 @@
                 <small>EMAIL</small>
                 <a href="mailto:riswana.info916@gmail.com">riswana.info916@gmail.com</a>
               </div>
-              <button class="copy-btn" type="button" data-copy="riswana.info916@gmail.com">Copy</button>
+              <button class="copy-btn magnetic-el" type="button" data-copy="riswana.info916@gmail.com">Copy</button>
             </div>
 
             <div class="direct-item">
@@ -970,13 +992,15 @@
 
           <div class="form-field">
             <label for="service">Service Needed</label>
-            <select id="service" name="service">
-              <option value="Social Media Marketing & Management">Social Media Marketing &amp; Management</option>
-              <option value="SEO & Local SEO Optimization">SEO &amp; Local SEO Optimization</option>
-              <option value="Branding & Visual Content Creation">Branding &amp; Visual Content Creation</option>
-              <option value="Website Design & Development (WordPress)">Website Design &amp; Development (WordPress)</option>
-              <option value="Creative Design (Canva, Adobe Photoshop)">Creative Design (Canva, Adobe Photoshop)</option>
-            </select>
+            <div class="service-glide tab-glide" data-glide-tabs role="radiogroup" aria-label="Service Needed">
+              <span class="glide-pill" aria-hidden="true"></span>
+              <button type="button" class="service-glide-btn tab-glide__item is-active" data-service-val="Social Media Marketing &amp; Management" role="radio" aria-checked="true">Social Media</button>
+              <button type="button" class="service-glide-btn tab-glide__item" data-service-val="SEO &amp; Local SEO Optimization" role="radio" aria-checked="false">SEO</button>
+              <button type="button" class="service-glide-btn tab-glide__item" data-service-val="Branding &amp; Visual Content Creation" role="radio" aria-checked="false">Branding</button>
+              <button type="button" class="service-glide-btn tab-glide__item" data-service-val="Website Design &amp; Development (WordPress)" role="radio" aria-checked="false">WordPress</button>
+              <button type="button" class="service-glide-btn tab-glide__item" data-service-val="Creative Design (Canva, Adobe Photoshop)" role="radio" aria-checked="false">Design</button>
+            </div>
+            <input type="hidden" id="service" name="service" value="Social Media Marketing &amp; Management" />
           </div>
 
           <div class="form-field">
@@ -991,7 +1015,7 @@
           </div>
 
           <div class="form-submit-row">
-            <button type="submit" class="bracket-btn bracket-btn--light">
+            <button type="submit" class="bracket-btn bracket-btn--light magnetic-el">
               <span class="bracket-corner bracket-corner--left" aria-hidden="true">
                 <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
               </span>
@@ -1015,7 +1039,7 @@
 
       <div class="footer-bottom">
         <p>&copy; <span id="year"></span> Rizwana MA. All rights reserved.</p>
-        <a href="#hero" class="back-top">Back to top &uarr;</a>
+        <a href="#hero" class="back-top magnetic-el">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
@@ -1023,13 +1047,13 @@
   <!-- Project Case Study Modal -->
   <div class="modal-backdrop" id="project-modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <button class="modal-close magnetic-el" id="modal-close" type="button" aria-label="Close modal">&times;</button>
       <span class="modal-role" id="modal-role"></span>
       <h3 id="modal-title"></h3>
       <p id="modal-summary"></p>
       <ul class="modal-bullets" id="modal-bullets"></ul>
       <div class="modal-footer">
-        <a href="#contact" class="bracket-btn bracket-btn--dark" id="modal-cta">
+        <a href="#contact" class="bracket-btn bracket-btn--dark magnetic-el" id="modal-cta">
           <span class="bracket-corner bracket-corner--left" aria-hidden="true">
             <svg viewBox="0 0 7 64" fill="none"><path d="M7 0H0V7M7 64H0V57" stroke="currentColor" stroke-width="1.2"/></svg>
           </span>
