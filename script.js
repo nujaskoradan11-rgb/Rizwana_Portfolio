@@ -221,6 +221,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Smooth Magnetic Hover + Click Transition for Experience Case Study Buttons
+  document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+    if (prefersReducedMotion) return;
+
+    const resetMagnet = () => {
+      btn.style.setProperty("--tx", "0px");
+      btn.style.setProperty("--ty", "0px");
+      btn.classList.remove("is-pressing");
+    };
+
+    btn.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      const rect = btn.getBoundingClientRect();
+      const relX = event.clientX - rect.left;
+      const relY = event.clientY - rect.top;
+      const offsetX = (relX - rect.width / 2) * 0.32;
+      const offsetY = (relY - rect.height / 2) * 0.42;
+
+      btn.style.setProperty("--tx", `${offsetX.toFixed(2)}px`);
+      btn.style.setProperty("--ty", `${offsetY.toFixed(2)}px`);
+      btn.style.setProperty("--mx", `${((relX / rect.width) * 100).toFixed(1)}%`);
+      btn.style.setProperty("--my", `${((relY / rect.height) * 100).toFixed(1)}%`);
+    });
+
+    btn.addEventListener("pointerdown", (event) => {
+      const rect = btn.getBoundingClientRect();
+      const relX = event.clientX ? event.clientX - rect.left : rect.width / 2;
+      const relY = event.clientY ? event.clientY - rect.top : rect.height / 2;
+      btn.style.setProperty("--rx", `${relX.toFixed(1)}px`);
+      btn.style.setProperty("--ry", `${relY.toFixed(1)}px`);
+      btn.classList.add("is-pressing");
+    });
+
+    btn.addEventListener("pointerup", () => btn.classList.remove("is-pressing"));
+    btn.addEventListener("pointerleave", resetMagnet);
+    btn.addEventListener("pointercancel", resetMagnet);
+  });
+
   // Case study modal
   const modal = document.getElementById("project-modal");
   const modalClose = document.getElementById("modal-close");
@@ -238,24 +276,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const openProjectModal = (projectKey) => {
+    const data = PROJECT_DETAILS[projectKey];
+    if (!data || !modal) return;
+
+    modalRole.textContent = data.role;
+    modalTitle.textContent = data.title;
+    modalSummary.textContent = data.summary;
+    modalBullets.innerHTML = "";
+    data.bullets.forEach((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      modalBullets.appendChild(li);
+    });
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
   document.querySelectorAll("[data-project]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const data = PROJECT_DETAILS[trigger.dataset.project];
-      if (!data || !modal) return;
+    trigger.addEventListener("click", (event) => {
+      const projectKey = trigger.dataset.project;
+      if (!projectKey) return;
 
-      modalRole.textContent = data.role;
-      modalTitle.textContent = data.title;
-      modalSummary.textContent = data.summary;
-      modalBullets.innerHTML = "";
-      data.bullets.forEach((text) => {
-        const li = document.createElement("li");
-        li.textContent = text;
-        modalBullets.appendChild(li);
-      });
+      if (trigger.classList.contains("magnetic-btn") && !prefersReducedMotion) {
+        const rect = trigger.getBoundingClientRect();
+        const clickX = event.clientX ? event.clientX - rect.left : rect.width / 2;
+        const clickY = event.clientY ? event.clientY - rect.top : rect.height / 2;
+        trigger.style.setProperty("--rx", `${clickX.toFixed(1)}px`);
+        trigger.style.setProperty("--ry", `${clickY.toFixed(1)}px`);
 
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+        const ripple = document.createElement("span");
+        ripple.className = "magnetic-btn__ripple";
+        trigger.appendChild(ripple);
+
+        trigger.classList.remove("is-pressing");
+        trigger.classList.add("is-clicking");
+
+        setTimeout(() => {
+          trigger.classList.remove("is-clicking");
+          ripple.remove();
+          openProjectModal(projectKey);
+        }, 180);
+      } else {
+        openProjectModal(projectKey);
+      }
     });
   });
 

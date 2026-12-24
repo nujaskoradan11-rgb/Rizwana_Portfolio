@@ -883,11 +883,41 @@ button {
 }
 
 .brand-logo-mark {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   flex: none;
+  border-radius: 8px;
+  overflow: hidden;
   color: var(--ink-charcoal);
   transition: transform 0.35s var(--ease-expo);
+}
+
+.brand-logo-mark--contain {
+  width: 64px;
+  background: #ffffff;
+  border: 1px solid #e4e4e4;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-logo-mark--cover {
+  background: #253c1b;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-logo-img--contain {
+  object-fit: contain;
+}
+
+.brand-logo-img--cover {
+  object-fit: cover;
 }
 
 .brand-logo-tile:hover .brand-logo-mark {
@@ -954,10 +984,46 @@ button {
 }
 
 .exp-brand-badge svg {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   flex: none;
   color: var(--ink-charcoal);
+}
+
+.exp-logo-box {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.exp-logo-box--contain {
+  width: 56px;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  padding: 3px;
+}
+
+.exp-logo-box--cover {
+  background: #253c1b;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.exp-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.exp-logo-img--contain {
+  object-fit: contain;
+}
+
+.exp-logo-img--cover {
+  object-fit: cover;
 }
 
 .exp-brand-badge h3 {
@@ -1035,22 +1101,105 @@ button {
 }
 
 .exp-case-btn {
+  position: relative;
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   border: 1px solid var(--ink-charcoal);
   background: var(--ink-charcoal);
   color: var(--ink-white);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 9px 18px;
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo);
+  will-change: transform;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--btn-scale, 1));
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.32s ease,
+    box-shadow 0.35s var(--ease-expo);
+}
+
+.magnetic-btn__bg {
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: 240%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg-white);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.52s var(--ease-expo);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.magnetic-btn__label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translate3d(calc(var(--tx, 0px) * 0.25), calc(var(--ty, 0px) * 0.25), 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magnetic-btn__arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-expo);
 }
 
 .exp-case-btn:hover {
-  background: transparent;
   color: var(--ink-charcoal);
-  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.exp-case-btn:hover .magnetic-btn__bg {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.exp-case-btn:hover .magnetic-btn__arrow {
+  transform: translate(2px, -2px);
+}
+
+.exp-case-btn.is-pressing {
+  --btn-scale: 0.92;
+  transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.2s ease;
+}
+
+.exp-case-btn.is-clicking {
+  --btn-scale: 1.05;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.28s ease;
+}
+
+.magnetic-btn__ripple {
+  position: absolute;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(36, 36, 36, 0.22);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  z-index: 1;
+  animation: magneticRipple 0.52s var(--ease-expo) forwards;
+}
+
+@keyframes magneticRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(11);
+    opacity: 0;
+  }
 }
 
 /* =====================================================
@@ -1909,7 +2058,7 @@ button {
   padding: 20px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.36s var(--ease-expo), visibility 0.36s ease;
 }
 
 .modal-backdrop.is-open {
@@ -1927,12 +2076,19 @@ button {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transform: translateY(14px);
-  transition: transform 0.35s var(--ease-expo);
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.94);
+  filter: blur(6px);
+  transition:
+    transform 0.48s var(--ease-expo),
+    opacity 0.36s var(--ease-expo),
+    filter 0.42s var(--ease-expo);
 }
 
 .modal-backdrop.is-open .modal-card {
-  transform: translateY(0);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
 }
 
 .modal-close {
